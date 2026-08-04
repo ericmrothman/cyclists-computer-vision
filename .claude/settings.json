@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -)",
+      "Bash(echo \"--- exit $? \\(no output above = clean\\) ---\")",
+      "Bash(python3 -m py_compile tools/run_launcher/app.py tools/profile_editor/app.py)",
+      "Bash(node --check tools/run_launcher/static/launcher.js)",
+      "Bash(node --check tools/profile_editor/static/editor.js)",
+      "Bash(awk '{print $2, $11, $12, $13}')"
+    ]
+  }
+}

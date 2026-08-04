@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tripwire Editor</title>
+<!-- Shared type layer (fonts + tokens), the same file the launcher and the
+     review tool link. Must come FIRST: this tool's stylesheet consumes its
+     custom properties. Served by app.py's /shared/<path> route. -->
+<link rel="stylesheet" href="/shared/type.css">
+<link rel="stylesheet" href="/static/editor.css">
+</head>
+<body>
+  <!-- Header is just the title, matching the other two tools. It used to
+       carry "(docs/SPEC.md §2.8.1)" as a subtitle; that pointer belongs in
+       app.py's module docstring, where someone editing the code will
+       actually be, not on screen every time you draw a line. -->
+  <header>
+    <h1>Tripwire Editor</h1>
+  </header>
+
+  <main>
+    <div class="left-col">
+      <section class="panel">
+        <h2>1 · Pick a frame</h2>
+        <div class="field">
+          <label class="field-label" for="video-select">Video</label>
+          <select id="video-select"></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="frame-slider">
+            Frame <span id="frame-label" class="frame-readout">0 / 0</span>
+          </label>
+          <input type="range" id="frame-slider" min="0" max="0" value="0" step="1">
+        </div>
+        <button type="button" id="load-frame-btn">Load frame</button>
+      </section>
+
+      <section class="panel panel-canvas">
+        <canvas id="canvas" width="960" height="540"></canvas>
+        <p id="canvas-hint" class="hint">Load a frame, then press "Draw new tripwire" and click two points on the image.</p>
+      </section>
+    </div>
+
+    <div class="right-col">
+      <section class="panel">
+        <h2>2 · Profile</h2>
+        <div class="field">
+          <label class="field-label" for="profile-select">Load existing</label>
+          <select id="profile-select">
+            <option value="">-- new profile --</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="profile-name">Profile name</label>
+          <input type="text" id="profile-name" placeholder="e.g. default">
+          <div class="field-help">Saved as data/camera_profiles/&lt;name&gt;.json</div>
+        </div>
+        <button type="button" id="new-line-btn" class="btn-primary">+ Draw new tripwire</button>
+      </section>
+
+      <section class="panel">
+        <h2>3 · Tripwires</h2>
+        <!-- "evaluated top-to-bottom" was in the heading itself, which made a
+             SECTION label carry a sentence. It's the one rule that actually
+             governs this list (§2.3: a rider is claimed exactly once, by
+             whichever tripwire fires first in list order), so it reads as
+             help copy under the heading instead. -->
+        <p class="field-help">Evaluated top to bottom — each rider is claimed by the first tripwire whose condition fires.</p>
+        <div id="lines-list"></div>
+      </section>
+
+      <section class="panel">
+        <button type="button" id="save-btn" class="btn-primary">Save profile</button>
+        <p id="save-status" class="save-status"></p>
+      </section>
+    </div>
+  </main>
+
+<script src="/static/editor.js"></script>
+</body>
+</html>

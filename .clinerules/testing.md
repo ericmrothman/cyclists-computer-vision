@@ -1,0 +1,1 @@
+tests are cool, but don't go overboard. I can test some things as a human too. try to provide progress bars where possible so I can tell where processes are hanging. 

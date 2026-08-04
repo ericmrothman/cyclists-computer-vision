@@ -1,0 +1,6 @@
+bike_type,crossings_total,crossings_pct
+electric_citibike,263,0.536734693877551
+other_ebike,128,0.2612244897959184
+other_road_bike,39,0.07959183673469387
+regular_citibike,56,0.11428571428571428
+scooter,4,0.00816326530612245

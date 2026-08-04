@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Run Launcher</title>
+<!-- Shared type layer (fonts + tokens), same file the other tool links.
+     Must come FIRST: this tool's stylesheet consumes its custom properties. -->
+<link rel="stylesheet" href="/shared/type.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='launcher.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Vision Batch Runner</h1>
+  </header>
+
+  <main>
+    <!-- The left column is ordered to match the actual workflow: choose videos,
+         adjust settings if needed, run, watch the queue, review what came out,
+         retrain when enough has been reviewed. It used to run review-before-
+         queue with the retrain buttons up in the header, which is roughly
+         backwards — reviewing is what you do once a run has FINISHED. -->
+    <section id="form-section">
+      <!-- Only the video picker lives out here. Every other flag and path is in
+           the Advanced settings drawer: on a normal run you choose videos and
+           press Run, and that should be the whole visible surface. The
+           partition is one rule in launcher.js (PRIMARY_DESTS) rather than a
+           per-field `advanced` flag, so a new run_vision.py flag lands in the
+           drawer by default instead of cluttering this. -->
+      <form id="run-form" autocomplete="off">
+        <div id="form-fields"><!-- populated by launcher.js from /api/schema --></div>
+      </form>
+
+      <!-- Above Run/Stop on purpose: these are things you set BEFORE starting a
+           run, so they belong upstream of the button that starts it. -->
+      <details id="advanced-fields-wrap" class="drawer">
+        <summary>Advanced settings</summary>
+        <div id="advanced-fields" class="drawer-body"><!-- populated by launcher.js --></div>
+
+        <!-- Opens tools/profile_editor/ (docs/SPEC.md §2.8.1) — the tool that
+             AUTHORS the profiles the "Camera setup" dropdown lists, which is
+             why launcher.js relocates this row to sit directly under that
+             dropdown once the form has rendered. It lives here in the markup
+             rather than being built in JS so every button on the page is
+             greppable in one file, and so it has somewhere sensible to stay
+             if run_vision.py ever loses its --profile flag.
+             Shut-down button for the same reason the review tool has one: the
+             child is detached from this launcher (its own process group), so
+             closing the browser tab or quitting the launcher does not stop the
+             server — see run_launcher/app.py's _ManagedTool. -->
+        <div id="editor-controls">
+          <button type="button" id="editor-open-btn">Tripwire editor &#8599;</button>
+          <button type="button" id="editor-stop-btn" class="btn-subtle" disabled>
+            Shut down editor
+          </button>
+        </div>
+
+        <div id="preview-section">
+          <label for="command-preview">Command</label>
+          <div class="preview-row">
+            <textarea id="command-preview" readonly rows="2"></textarea>
+            <button type="button" id="copy-btn" class="btn-subtle">Copy</button>
+          </div>
+        </div>
+      </details>
+
+      <div id="controls">
+        <button type="button" id="run-btn" disabled>Run</button>
+        <button type="button" id="stop-btn" disabled>Stop</button>
+      </div>
+      <span id="controls-error" class="error-text"></span>
+
+      <!-- Run state and the job list, combined: the banner is the list's
+           header, so what's happening and what's lined up read as one panel
+           instead of two describing the same thing from opposite ends of the
+           column. -->
+      <section id="run-panel">
+        <div id="status-banner" class="status-banner status-idle">Idle</div>
+        <ul id="queue-list"><!-- populated by launcher.js from /api/status --></ul>
+      </section>
+
+      <!-- Below the queue, because reviewing is the step AFTER a run. The
+           button carries the pending count itself ("142 crossings to review")
+           — that replaced a separate "running / not running" status line,
+           which spent a whole row telling you about the tool rather than about
+           your work. Where the review tool is pointed now lives in the
+           button's tooltip; failures go to the error line above.
+           "Shut down review tool" rather than "Quit"/"Stop": there's a Stop
+           for the batch run right above, and two controls reading Stop is a
+           real hazard when one of them kills a multi-hour job. -->
+      <div id="review-controls">
+        <button type="button" id="review-open-btn" disabled>Review crossings &#8599;</button>
+        <button type="button" id="review-stop-btn" class="btn-subtle" disabled>
+          Shut down review tool
+        </button>
+      </div>
+
+      <!-- Last, and collapsed: retraining is the least frequent thing here, and
+           it's what you do once review has accumulated enough labels. Same
+           drawer treatment as Advanced settings above. The two buttons are
+           named by DOMAIN rather than as two near-identical "Retrain X model"
+           strings — confusing them costs a long GPU run.
+           A "Phone detection / Improve phone detection" button lived in the
+           header until 2026-07-29, opening tools/phone_tuner/ (a slider UI for
+           hand-tuning the removed pose-geometry heuristic, docs/SPEC.md §2.4).
+           Phone use is a trained classifier now, so improving it means
+           reviewing more crossings and retraining. -->
+      <details id="models-wrap" class="drawer">
+        <summary>Retrain models</summary>
+        <div class="drawer-body drawer-body-row">
+          <button type="button" id="train-btn" class="btn-model">Bike type</button>
+          <button type="button" id="train-phone-btn" class="btn-model">Phone use</button>
+        </div>
+      </details>
+    </section>
+
+    <section id="right-column">
+      <div id="preview-panel">
+
+        <div class="preview-panel-header">
+          <span>Live preview</span>
+          <span id="preview-progress-text" class="preview-progress-text">no run in progress</span>
+        </div>
+        <div id="preview-image-wrap">
+          <img id="preview-image" alt="Live batch-run preview">
+          <div id="preview-placeholder">Waiting for the first preview frame&hellip;</div>
+        </div>
+        <div id="preview-progress-bar-track">
+          <div id="preview-progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <section id="log-section">
+        <div class="log-header">
+          <span>Output</span>
+          <button type="button" id="clear-log-btn">Clear</button>
+        </div>
+        <pre id="log"></pre>
+      </section>
+    </section>
+  </main>
+
+
+  <script src="{{ url_for('static', filename='launcher.js') }}"></script>
+</body>
+</html>

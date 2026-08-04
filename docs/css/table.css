@@ -1,0 +1,127 @@
+/* Rank-table styles. Kept out of styles.css so the story template stays
+   generic. Inherits --text / --font-body / --font-display from the page,
+   and the head/note treatment matches .waffle and .stream so the three
+   read as one family. */
+
+.rank-table {
+    margin: 2.5rem 0;
+    font-family: var(--font-body, system-ui, sans-serif);
+    color: var(--text, #2c2c2c);
+}
+
+.rank-table-head {
+    margin-bottom: 0.9rem;
+}
+
+.rank-table-title {
+    font-family: var(--font-display, serif);
+    font-size: 1.6rem;
+    line-height: 1.15;
+}
+
+.rank-table-note {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.72;
+    max-width: 52ch;
+}
+
+/* ---------- the table ---------- */
+
+.rank-table table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+}
+
+.rank-table th,
+.rank-table td {
+    padding: 0.55rem 0 0.55rem 1rem;
+    text-align: left;
+    /* Ink at low alpha rather than a grey — the rule has to sit on the cream
+       without going muddy. */
+    border-bottom: 1px solid rgba(202, 49, 3, 0.18);
+}
+
+.rank-table th:first-child,
+.rank-table td:first-child {
+    padding-left: 0;
+}
+
+.rank-table thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    border-bottom-width: 2px;
+    white-space: nowrap;
+}
+
+.rank-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* The rate is the column the table is sorted on, so it carries the weight. */
+.rank-table .rate {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.rank-table .count {
+    opacity: 0.75;
+}
+
+/* ---------- the type cell ---------- */
+
+/* Inline rather than flex: a long label on a narrow screen wraps under
+   itself, instead of the flex row breaking and leaving the swatch alone on
+   the first line. */
+.rank-table-swatch {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    transform: translateY(1px);
+}
+
+.rank-table-swatch--square { border-radius: 2px; }
+
+/* ---------- total row ---------- */
+
+.rank-table tfoot th,
+.rank-table tfoot td {
+    font-weight: 600;
+    border-bottom: none;
+    padding-top: 0.7rem;
+}
+
+.rank-table tfoot .count {
+    opacity: 0.75;
+    font-weight: 400;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 640px) {
+    .rank-table table { font-size: 0.9rem; }
+
+    .rank-table th,
+    .rank-table td { padding-left: 0.5rem; }
+
+    .rank-table thead th { font-size: 0.68rem; }
+
+    /* Headers wrap to two lines rather than pushing the table past the
+       viewport — body{overflow-x:hidden} would clip the rate column off
+       the right edge, and the row labels wrap here for the same reason. */
+    /* .num sets nowrap and outranks a bare thead th selector — the header
+       cells carry that class too, so this has to name both. */
+    .rank-table thead th,
+    .rank-table thead th.num { white-space: normal; }
+
+    .rank-table .rate { font-size: 1rem; }
+}

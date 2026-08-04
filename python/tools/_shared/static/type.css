@@ -1,0 +1,153 @@
+/* ===== Shared type layer — the batch launcher AND the review tool =========
+   Served at /shared/type.css by both Flask apps (each has a `/shared/<path>`
+   route pointing here). Link it BEFORE the tool's own stylesheet.
+
+   WHY THIS IS SHARED. The two tools are separate Flask processes on separate
+   ports, and it would have been easy to paste this block into each. Two
+   reasons not to: 364 KB of identical font binaries, and — the real one — a
+   duplicated token block drifts the moment either tool is touched. Then
+   "13px" means one thing in the launcher and another in the review tool, and
+   you're back to the ad-hoc sizing this replaced. Same reasoning as
+   config.EVENT_EDITABLE_FIELDS being imported by both tools rather than
+   redeclared.
+
+   WHAT LIVES HERE vs. IN EACH TOOL:
+     here — the fonts, and the token VALUES (scale, weights, tracking,
+            leading, control height). The vocabulary.
+     tool — which of ITS selectors take which role. The assignment.
+   A role is just a documented combination of these tokens (see the table
+   below). Assignments stay local because the selectors are local, and because
+   each tool keeps its own palette — colour is not part of a role.
+
+   ---------------------------------------------------------------------------
+   IBM Plex Sans + IBM Plex Mono, SIL Open Font License 1.1 (fonts/LICENSE.txt).
+
+   Paired because they're one superfamily: designed together, sharing a
+   skeleton and vertical metrics, so they sit together without clashing while
+   reading as two clearly different voices. That difference carries MEANING
+   rather than decoration:
+
+     Sans — what the INTERFACE says: titles, labels, help prose, actions.
+     Mono — what the SYSTEM says, or what you type AS DATA: paths, filenames,
+            identifiers, commands, log output, run state, counts, timestamps.
+
+   So mono tells you you're looking at a literal value rather than a
+   description of one. In two tools whose whole job is shuttling CSV rows and
+   file paths around, that does real work.
+
+   Vendored rather than CDN-linked: both tools have to work with no internet,
+   where a Google Fonts <link> would silently fall back to Helvetica/Menlo
+   while adding blocking requests. `local()` comes first in every src, so an
+   installed copy is used and the file is only fetched otherwise.
+
+   EVERY weight a role asks for has a real file. With only a 400 face on hand
+   the browser SYNTHESISES bolder weights by smearing the stems, which on a
+   monospace face is glaringly visible. If you add a role that wants a weight,
+   add the file too.
+   ---------------------------------------------------------------------------
+
+   THE ROLES. Nothing should set size/weight/case/tracking outside of these.
+
+     TITLE    20/600 sans, tight   the tool's name; an all-clear headline.
+     SECTION  11/600 sans, CAPS    any heading that labels the thing below it —
+                                   panel titles, drawer summaries, field-group
+                                   labels, definition-list terms.
+     LABEL    13/500 sans          names a control: form labels, action buttons.
+     BODY     13/400 sans          plain interface text. The inherited default.
+     CAPTION  12/400 sans, loose   help prose, errors — the only real sentences
+                                   in either tool, so the only relaxed leading.
+     DATA     12/400 mono          literal values: log, commands, paths,
+                                   filenames, identifiers, counts, inputs.
+     STATE    11/500 mono, CAPS    a machine token — queue status, a key badge.
+                                   SECTION's mono sibling: same shape, mono
+                                   because it's a value, not a heading.
+     READOUT  15/600 mono          a prominent literal value. The one or two
+                                   strings that anchor a column.
+
+   SIZES are 5 whole-pixel steps at a 16px root: 11/12/13/15/20. Whole pixels
+   matter at these sizes; fractional small text renders soft.
+
+   WEIGHTS: three. 500 does nearly all the emphasis work; 600 is reserved for
+   the roles that genuinely head something. 600 on every small label — which
+   both tools used to do — just fills in the counters and reads as muddy.
+
+   TRACKING runs inversely to size: the title is pulled in slightly (large type
+   looks loose at default), the 11px caps roles are opened up (caps need air to
+   stay legible small). Nothing in between is tracked at all.
+   ========================================================================= */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: local("IBM Plex Sans"), url("fonts/IBMPlexSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: local("IBM Plex Sans Medium"), url("fonts/IBMPlexSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: local("IBM Plex Sans SemiBold"), url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: local("IBM Plex Mono"), url("fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: local("IBM Plex Mono Medium"), url("fonts/IBMPlexMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: local("IBM Plex Mono SemiBold"), url("fonts/IBMPlexMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-2xs: 0.6875rem;  /* 11px — SECTION, STATE */
+  --text-xs: 0.75rem;     /* 12px — CAPTION, DATA */
+  --text-sm: 0.8125rem;   /* 13px — LABEL, BODY */
+  --text-base: 0.9375rem; /* 15px — READOUT */
+  --text-lg: 1.25rem;     /* 20px — TITLE */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --track-tight: -0.012em;
+  --track-wide: 0.07em;
+
+  --lh-tight: 1.25;
+  --lh-normal: 1.45;
+  --lh-relaxed: 1.55;
+
+  /* One height for every primary control in either tool, so buttons sitting in
+     a row line up exactly rather than each being whatever its own padding and
+     font-size happened to add up to. */
+  --control-h: 34px;
+}

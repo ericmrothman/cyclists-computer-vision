@@ -1,0 +1,3930 @@
+{
+ "atlas": "riders-atlas.jpg",
+ "tile": 128,
+ "atlasColumns": 23,
+ "atlasRows": 22,
+ "count": 490,
+ "source": "data/output/backup/2026-07-30/events.csv",
+ "riders": [
+  {
+   "id": "cycling-computer-vision_full-01_bike57",
+   "video": "cycling-computer-vision_full-01",
+   "t": 13.46,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike88",
+   "video": "cycling-computer-vision_full-01",
+   "t": 14.21,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike217",
+   "video": "cycling-computer-vision_full-01",
+   "t": 21.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike241",
+   "video": "cycling-computer-vision_full-01",
+   "t": 22.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike191",
+   "video": "cycling-computer-vision_full-01",
+   "t": 24.04,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike245",
+   "video": "cycling-computer-vision_full-01",
+   "t": 25.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike259",
+   "video": "cycling-computer-vision_full-01",
+   "t": 26.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike376",
+   "video": "cycling-computer-vision_full-01",
+   "t": 33.71,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike404",
+   "video": "cycling-computer-vision_full-01",
+   "t": 40.25,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike561",
+   "video": "cycling-computer-vision_full-01",
+   "t": 59.38,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike698",
+   "video": "cycling-computer-vision_full-01",
+   "t": 73.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike809",
+   "video": "cycling-computer-vision_full-01",
+   "t": 79.0,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike961",
+   "video": "cycling-computer-vision_full-01",
+   "t": 91.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1009",
+   "video": "cycling-computer-vision_full-01",
+   "t": 96.92,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1154",
+   "video": "cycling-computer-vision_full-01",
+   "t": 105.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1285",
+   "video": "cycling-computer-vision_full-01",
+   "t": 115.25,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1401",
+   "video": "cycling-computer-vision_full-01",
+   "t": 122.08,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1512",
+   "video": "cycling-computer-vision_full-01",
+   "t": 135.33,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1560",
+   "video": "cycling-computer-vision_full-01",
+   "t": 135.96,
+   "type": "scooter",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1543",
+   "video": "cycling-computer-vision_full-01",
+   "t": 138.67,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1557",
+   "video": "cycling-computer-vision_full-01",
+   "t": 139.92,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1661",
+   "video": "cycling-computer-vision_full-01",
+   "t": 147.46,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1695",
+   "video": "cycling-computer-vision_full-01",
+   "t": 148.21,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1777",
+   "video": "cycling-computer-vision_full-01",
+   "t": 154.33,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1712",
+   "video": "cycling-computer-vision_full-01",
+   "t": 155.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike1995",
+   "video": "cycling-computer-vision_full-01",
+   "t": 178.04,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2080",
+   "video": "cycling-computer-vision_full-01",
+   "t": 186.29,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2121",
+   "video": "cycling-computer-vision_full-01",
+   "t": 190.21,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2173",
+   "video": "cycling-computer-vision_full-01",
+   "t": 192.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2180",
+   "video": "cycling-computer-vision_full-01",
+   "t": 193.04,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2189",
+   "video": "cycling-computer-vision_full-01",
+   "t": 193.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2195",
+   "video": "cycling-computer-vision_full-01",
+   "t": 193.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2088",
+   "video": "cycling-computer-vision_full-01",
+   "t": 194.75,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2219",
+   "video": "cycling-computer-vision_full-01",
+   "t": 197.21,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2337",
+   "video": "cycling-computer-vision_full-01",
+   "t": 205.04,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2432",
+   "video": "cycling-computer-vision_full-01",
+   "t": 213.33,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2523",
+   "video": "cycling-computer-vision_full-01",
+   "t": 222.67,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2622",
+   "video": "cycling-computer-vision_full-01",
+   "t": 234.92,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2848",
+   "video": "cycling-computer-vision_full-01",
+   "t": 255.25,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike2968",
+   "video": "cycling-computer-vision_full-01",
+   "t": 270.71,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3126",
+   "video": "cycling-computer-vision_full-01",
+   "t": 285.46,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3227",
+   "video": "cycling-computer-vision_full-01",
+   "t": 295.12,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3268",
+   "video": "cycling-computer-vision_full-01",
+   "t": 297.75,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3401",
+   "video": "cycling-computer-vision_full-01",
+   "t": 311.25,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3412",
+   "video": "cycling-computer-vision_full-01",
+   "t": 312.0,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3509",
+   "video": "cycling-computer-vision_full-01",
+   "t": 319.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3523",
+   "video": "cycling-computer-vision_full-01",
+   "t": 320.42,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3635",
+   "video": "cycling-computer-vision_full-01",
+   "t": 329.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3569",
+   "video": "cycling-computer-vision_full-01",
+   "t": 331.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3694",
+   "video": "cycling-computer-vision_full-01",
+   "t": 340.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3668",
+   "video": "cycling-computer-vision_full-01",
+   "t": 344.04,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3651",
+   "video": "cycling-computer-vision_full-01",
+   "t": 347.17,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3940",
+   "video": "cycling-computer-vision_full-01",
+   "t": 355.58,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike3885",
+   "video": "cycling-computer-vision_full-01",
+   "t": 357.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4171",
+   "video": "cycling-computer-vision_full-01",
+   "t": 383.46,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4231",
+   "video": "cycling-computer-vision_full-01",
+   "t": 388.88,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4216",
+   "video": "cycling-computer-vision_full-01",
+   "t": 407.08,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4456",
+   "video": "cycling-computer-vision_full-01",
+   "t": 415.75,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4499",
+   "video": "cycling-computer-vision_full-01",
+   "t": 425.96,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4611",
+   "video": "cycling-computer-vision_full-01",
+   "t": 434.46,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4664",
+   "video": "cycling-computer-vision_full-01",
+   "t": 438.0,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4687",
+   "video": "cycling-computer-vision_full-01",
+   "t": 439.33,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4699",
+   "video": "cycling-computer-vision_full-01",
+   "t": 440.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4774",
+   "video": "cycling-computer-vision_full-01",
+   "t": 448.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike4863",
+   "video": "cycling-computer-vision_full-01",
+   "t": 456.75,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike5319",
+   "video": "cycling-computer-vision_full-01",
+   "t": 495.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike5594",
+   "video": "cycling-computer-vision_full-01",
+   "t": 514.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike5817",
+   "video": "cycling-computer-vision_full-01",
+   "t": 538.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike5960",
+   "video": "cycling-computer-vision_full-01",
+   "t": 550.58,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike5933",
+   "video": "cycling-computer-vision_full-01",
+   "t": 551.58,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike6000",
+   "video": "cycling-computer-vision_full-01",
+   "t": 553.12,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike6014",
+   "video": "cycling-computer-vision_full-01",
+   "t": 557.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike6005",
+   "video": "cycling-computer-vision_full-01",
+   "t": 558.46,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike6291",
+   "video": "cycling-computer-vision_full-01",
+   "t": 579.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike6494",
+   "video": "cycling-computer-vision_full-01",
+   "t": 596.25,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-01_bike6616",
+   "video": "cycling-computer-vision_full-01",
+   "t": 608.62,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike115",
+   "video": "cycling-computer-vision_full-02",
+   "t": 14.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike128",
+   "video": "cycling-computer-vision_full-02",
+   "t": 15.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike320",
+   "video": "cycling-computer-vision_full-02",
+   "t": 37.83,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike354",
+   "video": "cycling-computer-vision_full-02",
+   "t": 41.04,
+   "type": "other_road_bike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike409",
+   "video": "cycling-computer-vision_full-02",
+   "t": 53.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike389",
+   "video": "cycling-computer-vision_full-02",
+   "t": 55.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike744",
+   "video": "cycling-computer-vision_full-02",
+   "t": 93.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike761",
+   "video": "cycling-computer-vision_full-02",
+   "t": 95.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike767",
+   "video": "cycling-computer-vision_full-02",
+   "t": 95.71,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike686",
+   "video": "cycling-computer-vision_full-02",
+   "t": 98.58,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike938",
+   "video": "cycling-computer-vision_full-02",
+   "t": 108.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike984",
+   "video": "cycling-computer-vision_full-02",
+   "t": 118.67,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike976",
+   "video": "cycling-computer-vision_full-02",
+   "t": 119.25,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1009",
+   "video": "cycling-computer-vision_full-02",
+   "t": 122.88,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1186",
+   "video": "cycling-computer-vision_full-02",
+   "t": 142.38,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1246",
+   "video": "cycling-computer-vision_full-02",
+   "t": 148.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1283",
+   "video": "cycling-computer-vision_full-02",
+   "t": 149.75,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1380",
+   "video": "cycling-computer-vision_full-02",
+   "t": 153.5,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1381",
+   "video": "cycling-computer-vision_full-02",
+   "t": 156.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1445",
+   "video": "cycling-computer-vision_full-02",
+   "t": 156.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1476",
+   "video": "cycling-computer-vision_full-02",
+   "t": 161.25,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1438",
+   "video": "cycling-computer-vision_full-02",
+   "t": 163.33,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1506",
+   "video": "cycling-computer-vision_full-02",
+   "t": 167.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1565",
+   "video": "cycling-computer-vision_full-02",
+   "t": 168.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1536",
+   "video": "cycling-computer-vision_full-02",
+   "t": 169.33,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1650",
+   "video": "cycling-computer-vision_full-02",
+   "t": 174.71,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1646",
+   "video": "cycling-computer-vision_full-02",
+   "t": 175.67,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1738",
+   "video": "cycling-computer-vision_full-02",
+   "t": 182.04,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1768",
+   "video": "cycling-computer-vision_full-02",
+   "t": 184.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1777",
+   "video": "cycling-computer-vision_full-02",
+   "t": 186.96,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1821",
+   "video": "cycling-computer-vision_full-02",
+   "t": 187.88,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1784",
+   "video": "cycling-computer-vision_full-02",
+   "t": 188.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike1959",
+   "video": "cycling-computer-vision_full-02",
+   "t": 197.75,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike2046",
+   "video": "cycling-computer-vision_full-02",
+   "t": 199.58,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike2074",
+   "video": "cycling-computer-vision_full-02",
+   "t": 201.38,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike2132",
+   "video": "cycling-computer-vision_full-02",
+   "t": 206.29,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike2168",
+   "video": "cycling-computer-vision_full-02",
+   "t": 208.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike2261",
+   "video": "cycling-computer-vision_full-02",
+   "t": 216.96,
+   "type": "regular_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike2693",
+   "video": "cycling-computer-vision_full-02",
+   "t": 256.38,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike2706",
+   "video": "cycling-computer-vision_full-02",
+   "t": 256.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike2764",
+   "video": "cycling-computer-vision_full-02",
+   "t": 261.67,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3200",
+   "video": "cycling-computer-vision_full-02",
+   "t": 315.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3258",
+   "video": "cycling-computer-vision_full-02",
+   "t": 317.38,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3297",
+   "video": "cycling-computer-vision_full-02",
+   "t": 325.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3397",
+   "video": "cycling-computer-vision_full-02",
+   "t": 339.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3430",
+   "video": "cycling-computer-vision_full-02",
+   "t": 342.25,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3510",
+   "video": "cycling-computer-vision_full-02",
+   "t": 354.04,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3492",
+   "video": "cycling-computer-vision_full-02",
+   "t": 356.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3529",
+   "video": "cycling-computer-vision_full-02",
+   "t": 356.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3589",
+   "video": "cycling-computer-vision_full-02",
+   "t": 364.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3592",
+   "video": "cycling-computer-vision_full-02",
+   "t": 365.38,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3620",
+   "video": "cycling-computer-vision_full-02",
+   "t": 368.25,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3696",
+   "video": "cycling-computer-vision_full-02",
+   "t": 375.54,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3708",
+   "video": "cycling-computer-vision_full-02",
+   "t": 376.38,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike3925",
+   "video": "cycling-computer-vision_full-02",
+   "t": 393.83,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4030",
+   "video": "cycling-computer-vision_full-02",
+   "t": 408.62,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4468",
+   "video": "cycling-computer-vision_full-02",
+   "t": 449.42,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4401",
+   "video": "cycling-computer-vision_full-02",
+   "t": 452.46,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4494",
+   "video": "cycling-computer-vision_full-02",
+   "t": 452.83,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4444",
+   "video": "cycling-computer-vision_full-02",
+   "t": 454.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4441",
+   "video": "cycling-computer-vision_full-02",
+   "t": 454.88,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4577",
+   "video": "cycling-computer-vision_full-02",
+   "t": 464.92,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4733",
+   "video": "cycling-computer-vision_full-02",
+   "t": 471.42,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4755",
+   "video": "cycling-computer-vision_full-02",
+   "t": 478.38,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4850",
+   "video": "cycling-computer-vision_full-02",
+   "t": 484.88,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4857",
+   "video": "cycling-computer-vision_full-02",
+   "t": 485.42,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4873",
+   "video": "cycling-computer-vision_full-02",
+   "t": 490.33,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4946",
+   "video": "cycling-computer-vision_full-02",
+   "t": 494.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike4979",
+   "video": "cycling-computer-vision_full-02",
+   "t": 498.29,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike5186",
+   "video": "cycling-computer-vision_full-02",
+   "t": 521.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike5263",
+   "video": "cycling-computer-vision_full-02",
+   "t": 527.38,
+   "type": "regular_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike5251",
+   "video": "cycling-computer-vision_full-02",
+   "t": 530.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike5326",
+   "video": "cycling-computer-vision_full-02",
+   "t": 538.12,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike5382",
+   "video": "cycling-computer-vision_full-02",
+   "t": 545.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike5388",
+   "video": "cycling-computer-vision_full-02",
+   "t": 546.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-02_bike5500",
+   "video": "cycling-computer-vision_full-02",
+   "t": 556.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike33",
+   "video": "cycling-computer-vision_full-03",
+   "t": 2.0,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike169",
+   "video": "cycling-computer-vision_full-03",
+   "t": 23.88,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike198",
+   "video": "cycling-computer-vision_full-03",
+   "t": 26.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike166",
+   "video": "cycling-computer-vision_full-03",
+   "t": 28.42,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike278",
+   "video": "cycling-computer-vision_full-03",
+   "t": 34.17,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike387",
+   "video": "cycling-computer-vision_full-03",
+   "t": 51.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike446",
+   "video": "cycling-computer-vision_full-03",
+   "t": 57.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike491",
+   "video": "cycling-computer-vision_full-03",
+   "t": 62.62,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike522",
+   "video": "cycling-computer-vision_full-03",
+   "t": 68.42,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike559",
+   "video": "cycling-computer-vision_full-03",
+   "t": 71.42,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike662",
+   "video": "cycling-computer-vision_full-03",
+   "t": 85.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike870",
+   "video": "cycling-computer-vision_full-03",
+   "t": 113.79,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike889",
+   "video": "cycling-computer-vision_full-03",
+   "t": 116.21,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike932",
+   "video": "cycling-computer-vision_full-03",
+   "t": 123.75,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1049",
+   "video": "cycling-computer-vision_full-03",
+   "t": 135.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1070",
+   "video": "cycling-computer-vision_full-03",
+   "t": 136.21,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1082",
+   "video": "cycling-computer-vision_full-03",
+   "t": 136.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1094",
+   "video": "cycling-computer-vision_full-03",
+   "t": 138.38,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1058",
+   "video": "cycling-computer-vision_full-03",
+   "t": 140.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1127",
+   "video": "cycling-computer-vision_full-03",
+   "t": 143.0,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1232",
+   "video": "cycling-computer-vision_full-03",
+   "t": 152.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1265",
+   "video": "cycling-computer-vision_full-03",
+   "t": 155.42,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1311",
+   "video": "cycling-computer-vision_full-03",
+   "t": 159.54,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1363",
+   "video": "cycling-computer-vision_full-03",
+   "t": 164.67,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1395",
+   "video": "cycling-computer-vision_full-03",
+   "t": 166.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1481",
+   "video": "cycling-computer-vision_full-03",
+   "t": 172.83,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1517",
+   "video": "cycling-computer-vision_full-03",
+   "t": 174.21,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1512",
+   "video": "cycling-computer-vision_full-03",
+   "t": 177.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1581",
+   "video": "cycling-computer-vision_full-03",
+   "t": 180.21,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1502",
+   "video": "cycling-computer-vision_full-03",
+   "t": 185.54,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1771",
+   "video": "cycling-computer-vision_full-03",
+   "t": 196.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1786",
+   "video": "cycling-computer-vision_full-03",
+   "t": 198.5,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1809",
+   "video": "cycling-computer-vision_full-03",
+   "t": 203.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1841",
+   "video": "cycling-computer-vision_full-03",
+   "t": 207.33,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1897",
+   "video": "cycling-computer-vision_full-03",
+   "t": 213.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1975",
+   "video": "cycling-computer-vision_full-03",
+   "t": 221.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike1999",
+   "video": "cycling-computer-vision_full-03",
+   "t": 226.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2065",
+   "video": "cycling-computer-vision_full-03",
+   "t": 229.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2086",
+   "video": "cycling-computer-vision_full-03",
+   "t": 231.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2095",
+   "video": "cycling-computer-vision_full-03",
+   "t": 232.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2145",
+   "video": "cycling-computer-vision_full-03",
+   "t": 236.88,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2360",
+   "video": "cycling-computer-vision_full-03",
+   "t": 255.17,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2379",
+   "video": "cycling-computer-vision_full-03",
+   "t": 261.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2564",
+   "video": "cycling-computer-vision_full-03",
+   "t": 272.38,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2572",
+   "video": "cycling-computer-vision_full-03",
+   "t": 284.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2714",
+   "video": "cycling-computer-vision_full-03",
+   "t": 285.38,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2726",
+   "video": "cycling-computer-vision_full-03",
+   "t": 285.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2708",
+   "video": "cycling-computer-vision_full-03",
+   "t": 286.42,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2695",
+   "video": "cycling-computer-vision_full-03",
+   "t": 286.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2725",
+   "video": "cycling-computer-vision_full-03",
+   "t": 287.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2797",
+   "video": "cycling-computer-vision_full-03",
+   "t": 298.83,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2839",
+   "video": "cycling-computer-vision_full-03",
+   "t": 307.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike2997",
+   "video": "cycling-computer-vision_full-03",
+   "t": 320.5,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike3092",
+   "video": "cycling-computer-vision_full-03",
+   "t": 324.88,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike3240",
+   "video": "cycling-computer-vision_full-03",
+   "t": 334.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike3390",
+   "video": "cycling-computer-vision_full-03",
+   "t": 346.25,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike3516",
+   "video": "cycling-computer-vision_full-03",
+   "t": 363.38,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike3594",
+   "video": "cycling-computer-vision_full-03",
+   "t": 367.04,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike3657",
+   "video": "cycling-computer-vision_full-03",
+   "t": 370.25,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike3747",
+   "video": "cycling-computer-vision_full-03",
+   "t": 371.17,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike4068",
+   "video": "cycling-computer-vision_full-03",
+   "t": 406.67,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike4167",
+   "video": "cycling-computer-vision_full-03",
+   "t": 415.04,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike4181",
+   "video": "cycling-computer-vision_full-03",
+   "t": 416.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike4188",
+   "video": "cycling-computer-vision_full-03",
+   "t": 417.04,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike4200",
+   "video": "cycling-computer-vision_full-03",
+   "t": 418.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike4436",
+   "video": "cycling-computer-vision_full-03",
+   "t": 431.88,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike4470",
+   "video": "cycling-computer-vision_full-03",
+   "t": 435.67,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike4920",
+   "video": "cycling-computer-vision_full-03",
+   "t": 467.58,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5020",
+   "video": "cycling-computer-vision_full-03",
+   "t": 480.67,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5096",
+   "video": "cycling-computer-vision_full-03",
+   "t": 488.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5404",
+   "video": "cycling-computer-vision_full-03",
+   "t": 515.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5411",
+   "video": "cycling-computer-vision_full-03",
+   "t": 516.79,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5545",
+   "video": "cycling-computer-vision_full-03",
+   "t": 528.88,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5591",
+   "video": "cycling-computer-vision_full-03",
+   "t": 532.88,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5608",
+   "video": "cycling-computer-vision_full-03",
+   "t": 534.67,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5760",
+   "video": "cycling-computer-vision_full-03",
+   "t": 546.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5814",
+   "video": "cycling-computer-vision_full-03",
+   "t": 553.75,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5853",
+   "video": "cycling-computer-vision_full-03",
+   "t": 556.5,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike6007",
+   "video": "cycling-computer-vision_full-03",
+   "t": 565.38,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-03_bike5994",
+   "video": "cycling-computer-vision_full-03",
+   "t": 568.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike52",
+   "video": "cycling-computer-vision_full-04",
+   "t": 2.5,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike98",
+   "video": "cycling-computer-vision_full-04",
+   "t": 10.17,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike110",
+   "video": "cycling-computer-vision_full-04",
+   "t": 10.71,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike119",
+   "video": "cycling-computer-vision_full-04",
+   "t": 11.75,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike204",
+   "video": "cycling-computer-vision_full-04",
+   "t": 23.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike217",
+   "video": "cycling-computer-vision_full-04",
+   "t": 24.29,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike219",
+   "video": "cycling-computer-vision_full-04",
+   "t": 24.75,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike222",
+   "video": "cycling-computer-vision_full-04",
+   "t": 25.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike250",
+   "video": "cycling-computer-vision_full-04",
+   "t": 29.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike290",
+   "video": "cycling-computer-vision_full-04",
+   "t": 31.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike304",
+   "video": "cycling-computer-vision_full-04",
+   "t": 32.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike352",
+   "video": "cycling-computer-vision_full-04",
+   "t": 39.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike381",
+   "video": "cycling-computer-vision_full-04",
+   "t": 45.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike478",
+   "video": "cycling-computer-vision_full-04",
+   "t": 47.79,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike567",
+   "video": "cycling-computer-vision_full-04",
+   "t": 61.58,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike591",
+   "video": "cycling-computer-vision_full-04",
+   "t": 65.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike693",
+   "video": "cycling-computer-vision_full-04",
+   "t": 78.25,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike881",
+   "video": "cycling-computer-vision_full-04",
+   "t": 100.46,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike884",
+   "video": "cycling-computer-vision_full-04",
+   "t": 100.62,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike893",
+   "video": "cycling-computer-vision_full-04",
+   "t": 102.12,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike911",
+   "video": "cycling-computer-vision_full-04",
+   "t": 113.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1076",
+   "video": "cycling-computer-vision_full-04",
+   "t": 132.42,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1217",
+   "video": "cycling-computer-vision_full-04",
+   "t": 160.38,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1223",
+   "video": "cycling-computer-vision_full-04",
+   "t": 164.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1318",
+   "video": "cycling-computer-vision_full-04",
+   "t": 169.88,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1342",
+   "video": "cycling-computer-vision_full-04",
+   "t": 171.67,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1390",
+   "video": "cycling-computer-vision_full-04",
+   "t": 179.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1388",
+   "video": "cycling-computer-vision_full-04",
+   "t": 180.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1473",
+   "video": "cycling-computer-vision_full-04",
+   "t": 184.71,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1490",
+   "video": "cycling-computer-vision_full-04",
+   "t": 187.58,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1514",
+   "video": "cycling-computer-vision_full-04",
+   "t": 189.04,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1567",
+   "video": "cycling-computer-vision_full-04",
+   "t": 191.21,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1634",
+   "video": "cycling-computer-vision_full-04",
+   "t": 200.58,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1621",
+   "video": "cycling-computer-vision_full-04",
+   "t": 201.79,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1624",
+   "video": "cycling-computer-vision_full-04",
+   "t": 203.67,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1644",
+   "video": "cycling-computer-vision_full-04",
+   "t": 204.42,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1721",
+   "video": "cycling-computer-vision_full-04",
+   "t": 208.29,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1737",
+   "video": "cycling-computer-vision_full-04",
+   "t": 208.67,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1766",
+   "video": "cycling-computer-vision_full-04",
+   "t": 212.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1771",
+   "video": "cycling-computer-vision_full-04",
+   "t": 213.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1800",
+   "video": "cycling-computer-vision_full-04",
+   "t": 214.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1814",
+   "video": "cycling-computer-vision_full-04",
+   "t": 214.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1886",
+   "video": "cycling-computer-vision_full-04",
+   "t": 222.08,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1935",
+   "video": "cycling-computer-vision_full-04",
+   "t": 224.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1950",
+   "video": "cycling-computer-vision_full-04",
+   "t": 226.29,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike1928",
+   "video": "cycling-computer-vision_full-04",
+   "t": 228.21,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2012",
+   "video": "cycling-computer-vision_full-04",
+   "t": 228.42,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2076",
+   "video": "cycling-computer-vision_full-04",
+   "t": 233.42,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2234",
+   "video": "cycling-computer-vision_full-04",
+   "t": 255.21,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2282",
+   "video": "cycling-computer-vision_full-04",
+   "t": 259.71,
+   "type": "regular_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2569",
+   "video": "cycling-computer-vision_full-04",
+   "t": 306.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2635",
+   "video": "cycling-computer-vision_full-04",
+   "t": 309.42,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2682",
+   "video": "cycling-computer-vision_full-04",
+   "t": 311.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2818",
+   "video": "cycling-computer-vision_full-04",
+   "t": 314.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2806",
+   "video": "cycling-computer-vision_full-04",
+   "t": 316.33,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2834",
+   "video": "cycling-computer-vision_full-04",
+   "t": 316.71,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2876",
+   "video": "cycling-computer-vision_full-04",
+   "t": 316.92,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2849",
+   "video": "cycling-computer-vision_full-04",
+   "t": 317.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2870",
+   "video": "cycling-computer-vision_full-04",
+   "t": 317.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2872",
+   "video": "cycling-computer-vision_full-04",
+   "t": 318.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2919",
+   "video": "cycling-computer-vision_full-04",
+   "t": 321.25,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2905",
+   "video": "cycling-computer-vision_full-04",
+   "t": 322.46,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike2967",
+   "video": "cycling-computer-vision_full-04",
+   "t": 324.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3088",
+   "video": "cycling-computer-vision_full-04",
+   "t": 334.67,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3091",
+   "video": "cycling-computer-vision_full-04",
+   "t": 341.08,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3142",
+   "video": "cycling-computer-vision_full-04",
+   "t": 345.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3185",
+   "video": "cycling-computer-vision_full-04",
+   "t": 350.17,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3251",
+   "video": "cycling-computer-vision_full-04",
+   "t": 352.33,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3290",
+   "video": "cycling-computer-vision_full-04",
+   "t": 356.75,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3226",
+   "video": "cycling-computer-vision_full-04",
+   "t": 362.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3423",
+   "video": "cycling-computer-vision_full-04",
+   "t": 371.75,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3458",
+   "video": "cycling-computer-vision_full-04",
+   "t": 376.0,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3470",
+   "video": "cycling-computer-vision_full-04",
+   "t": 377.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3577",
+   "video": "cycling-computer-vision_full-04",
+   "t": 390.58,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3583",
+   "video": "cycling-computer-vision_full-04",
+   "t": 391.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3597",
+   "video": "cycling-computer-vision_full-04",
+   "t": 392.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3607",
+   "video": "cycling-computer-vision_full-04",
+   "t": 393.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3621",
+   "video": "cycling-computer-vision_full-04",
+   "t": 395.25,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3632",
+   "video": "cycling-computer-vision_full-04",
+   "t": 396.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3662",
+   "video": "cycling-computer-vision_full-04",
+   "t": 398.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3736",
+   "video": "cycling-computer-vision_full-04",
+   "t": 417.75,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3878",
+   "video": "cycling-computer-vision_full-04",
+   "t": 430.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3892",
+   "video": "cycling-computer-vision_full-04",
+   "t": 431.38,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3920",
+   "video": "cycling-computer-vision_full-04",
+   "t": 436.67,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike3997",
+   "video": "cycling-computer-vision_full-04",
+   "t": 445.71,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4163",
+   "video": "cycling-computer-vision_full-04",
+   "t": 466.08,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4248",
+   "video": "cycling-computer-vision_full-04",
+   "t": 475.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4255",
+   "video": "cycling-computer-vision_full-04",
+   "t": 476.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4297",
+   "video": "cycling-computer-vision_full-04",
+   "t": 478.25,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4317",
+   "video": "cycling-computer-vision_full-04",
+   "t": 480.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4335",
+   "video": "cycling-computer-vision_full-04",
+   "t": 481.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4489",
+   "video": "cycling-computer-vision_full-04",
+   "t": 486.79,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4513",
+   "video": "cycling-computer-vision_full-04",
+   "t": 491.38,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4744",
+   "video": "cycling-computer-vision_full-04",
+   "t": 504.83,
+   "type": "other_road_bike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4789",
+   "video": "cycling-computer-vision_full-04",
+   "t": 510.29,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4801",
+   "video": "cycling-computer-vision_full-04",
+   "t": 510.75,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4814",
+   "video": "cycling-computer-vision_full-04",
+   "t": 512.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4864",
+   "video": "cycling-computer-vision_full-04",
+   "t": 517.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike4991",
+   "video": "cycling-computer-vision_full-04",
+   "t": 535.21,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike5073",
+   "video": "cycling-computer-vision_full-04",
+   "t": 536.54,
+   "type": "other_road_bike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike5091",
+   "video": "cycling-computer-vision_full-04",
+   "t": 541.29,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike5107",
+   "video": "cycling-computer-vision_full-04",
+   "t": 543.83,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike5223",
+   "video": "cycling-computer-vision_full-04",
+   "t": 553.92,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike5310",
+   "video": "cycling-computer-vision_full-04",
+   "t": 563.58,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike5368",
+   "video": "cycling-computer-vision_full-04",
+   "t": 568.25,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike5475",
+   "video": "cycling-computer-vision_full-04",
+   "t": 577.83,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-04_bike5597",
+   "video": "cycling-computer-vision_full-04",
+   "t": 586.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike135",
+   "video": "cycling-computer-vision_full-05",
+   "t": 19.29,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike166",
+   "video": "cycling-computer-vision_full-05",
+   "t": 27.75,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike180",
+   "video": "cycling-computer-vision_full-05",
+   "t": 30.29,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike312",
+   "video": "cycling-computer-vision_full-05",
+   "t": 50.29,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike335",
+   "video": "cycling-computer-vision_full-05",
+   "t": 52.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike344",
+   "video": "cycling-computer-vision_full-05",
+   "t": 53.67,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike350",
+   "video": "cycling-computer-vision_full-05",
+   "t": 54.96,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike405",
+   "video": "cycling-computer-vision_full-05",
+   "t": 62.08,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike415",
+   "video": "cycling-computer-vision_full-05",
+   "t": 63.67,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike537",
+   "video": "cycling-computer-vision_full-05",
+   "t": 82.25,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike550",
+   "video": "cycling-computer-vision_full-05",
+   "t": 83.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike571",
+   "video": "cycling-computer-vision_full-05",
+   "t": 84.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike591",
+   "video": "cycling-computer-vision_full-05",
+   "t": 87.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike667",
+   "video": "cycling-computer-vision_full-05",
+   "t": 97.08,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike752",
+   "video": "cycling-computer-vision_full-05",
+   "t": 113.54,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike813",
+   "video": "cycling-computer-vision_full-05",
+   "t": 114.21,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike829",
+   "video": "cycling-computer-vision_full-05",
+   "t": 115.17,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike810",
+   "video": "cycling-computer-vision_full-05",
+   "t": 116.83,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1038",
+   "video": "cycling-computer-vision_full-05",
+   "t": 127.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1049",
+   "video": "cycling-computer-vision_full-05",
+   "t": 128.75,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1070",
+   "video": "cycling-computer-vision_full-05",
+   "t": 132.67,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1153",
+   "video": "cycling-computer-vision_full-05",
+   "t": 138.0,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1467",
+   "video": "cycling-computer-vision_full-05",
+   "t": 168.54,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1485",
+   "video": "cycling-computer-vision_full-05",
+   "t": 171.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1534",
+   "video": "cycling-computer-vision_full-05",
+   "t": 173.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1764",
+   "video": "cycling-computer-vision_full-05",
+   "t": 194.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1765",
+   "video": "cycling-computer-vision_full-05",
+   "t": 195.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike1850",
+   "video": "cycling-computer-vision_full-05",
+   "t": 201.79,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2023",
+   "video": "cycling-computer-vision_full-05",
+   "t": 225.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2059",
+   "video": "cycling-computer-vision_full-05",
+   "t": 229.04,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2055",
+   "video": "cycling-computer-vision_full-05",
+   "t": 229.75,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2077",
+   "video": "cycling-computer-vision_full-05",
+   "t": 230.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2187",
+   "video": "cycling-computer-vision_full-05",
+   "t": 242.88,
+   "type": "scooter",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2260",
+   "video": "cycling-computer-vision_full-05",
+   "t": 253.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2312",
+   "video": "cycling-computer-vision_full-05",
+   "t": 258.04,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2365",
+   "video": "cycling-computer-vision_full-05",
+   "t": 268.83,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2364",
+   "video": "cycling-computer-vision_full-05",
+   "t": 269.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2344",
+   "video": "cycling-computer-vision_full-05",
+   "t": 270.96,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2554",
+   "video": "cycling-computer-vision_full-05",
+   "t": 295.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2760",
+   "video": "cycling-computer-vision_full-05",
+   "t": 312.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2774",
+   "video": "cycling-computer-vision_full-05",
+   "t": 313.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2819",
+   "video": "cycling-computer-vision_full-05",
+   "t": 319.33,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2873",
+   "video": "cycling-computer-vision_full-05",
+   "t": 324.58,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3010",
+   "video": "cycling-computer-vision_full-05",
+   "t": 342.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike2971",
+   "video": "cycling-computer-vision_full-05",
+   "t": 357.25,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3199",
+   "video": "cycling-computer-vision_full-05",
+   "t": 364.38,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3197",
+   "video": "cycling-computer-vision_full-05",
+   "t": 365.21,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3410",
+   "video": "cycling-computer-vision_full-05",
+   "t": 395.38,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3446",
+   "video": "cycling-computer-vision_full-05",
+   "t": 400.92,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3443",
+   "video": "cycling-computer-vision_full-05",
+   "t": 405.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3511",
+   "video": "cycling-computer-vision_full-05",
+   "t": 411.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3528",
+   "video": "cycling-computer-vision_full-05",
+   "t": 415.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3564",
+   "video": "cycling-computer-vision_full-05",
+   "t": 419.54,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3575",
+   "video": "cycling-computer-vision_full-05",
+   "t": 420.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3594",
+   "video": "cycling-computer-vision_full-05",
+   "t": 423.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3633",
+   "video": "cycling-computer-vision_full-05",
+   "t": 428.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3674",
+   "video": "cycling-computer-vision_full-05",
+   "t": 435.08,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3723",
+   "video": "cycling-computer-vision_full-05",
+   "t": 445.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3733",
+   "video": "cycling-computer-vision_full-05",
+   "t": 449.5,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3748",
+   "video": "cycling-computer-vision_full-05",
+   "t": 453.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3578",
+   "video": "cycling-computer-vision_full-05",
+   "t": 455.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3780",
+   "video": "cycling-computer-vision_full-05",
+   "t": 456.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3842",
+   "video": "cycling-computer-vision_full-05",
+   "t": 462.67,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3860",
+   "video": "cycling-computer-vision_full-05",
+   "t": 463.67,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3900",
+   "video": "cycling-computer-vision_full-05",
+   "t": 471.25,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3915",
+   "video": "cycling-computer-vision_full-05",
+   "t": 472.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3936",
+   "video": "cycling-computer-vision_full-05",
+   "t": 476.88,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike3981",
+   "video": "cycling-computer-vision_full-05",
+   "t": 480.5,
+   "type": "scooter",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4103",
+   "video": "cycling-computer-vision_full-05",
+   "t": 492.75,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4208",
+   "video": "cycling-computer-vision_full-05",
+   "t": 507.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4260",
+   "video": "cycling-computer-vision_full-05",
+   "t": 511.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4375",
+   "video": "cycling-computer-vision_full-05",
+   "t": 518.71,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4390",
+   "video": "cycling-computer-vision_full-05",
+   "t": 520.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4412",
+   "video": "cycling-computer-vision_full-05",
+   "t": 521.29,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4443",
+   "video": "cycling-computer-vision_full-05",
+   "t": 523.83,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4689",
+   "video": "cycling-computer-vision_full-05",
+   "t": 545.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4726",
+   "video": "cycling-computer-vision_full-05",
+   "t": 547.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4738",
+   "video": "cycling-computer-vision_full-05",
+   "t": 550.5,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4758",
+   "video": "cycling-computer-vision_full-05",
+   "t": 553.67,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4777",
+   "video": "cycling-computer-vision_full-05",
+   "t": 554.5,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4953",
+   "video": "cycling-computer-vision_full-05",
+   "t": 567.5,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike4989",
+   "video": "cycling-computer-vision_full-05",
+   "t": 568.5,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike5098",
+   "video": "cycling-computer-vision_full-05",
+   "t": 574.33,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike5245",
+   "video": "cycling-computer-vision_full-05",
+   "t": 588.67,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike5295",
+   "video": "cycling-computer-vision_full-05",
+   "t": 594.04,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike5307",
+   "video": "cycling-computer-vision_full-05",
+   "t": 598.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike5379",
+   "video": "cycling-computer-vision_full-05",
+   "t": 600.96,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike5400",
+   "video": "cycling-computer-vision_full-05",
+   "t": 602.67,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike5446",
+   "video": "cycling-computer-vision_full-05",
+   "t": 604.46,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-05_bike5493",
+   "video": "cycling-computer-vision_full-05",
+   "t": 608.08,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike9",
+   "video": "cycling-computer-vision_full-06",
+   "t": 2.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike78",
+   "video": "cycling-computer-vision_full-06",
+   "t": 6.92,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike106",
+   "video": "cycling-computer-vision_full-06",
+   "t": 9.38,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike187",
+   "video": "cycling-computer-vision_full-06",
+   "t": 11.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike278",
+   "video": "cycling-computer-vision_full-06",
+   "t": 23.29,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike404",
+   "video": "cycling-computer-vision_full-06",
+   "t": 28.5,
+   "type": "regular_citibike",
+   "dir": "wrong",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike505",
+   "video": "cycling-computer-vision_full-06",
+   "t": 41.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike528",
+   "video": "cycling-computer-vision_full-06",
+   "t": 45.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike547",
+   "video": "cycling-computer-vision_full-06",
+   "t": 48.0,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike680",
+   "video": "cycling-computer-vision_full-06",
+   "t": 60.25,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike725",
+   "video": "cycling-computer-vision_full-06",
+   "t": 62.67,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike749",
+   "video": "cycling-computer-vision_full-06",
+   "t": 64.75,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike757",
+   "video": "cycling-computer-vision_full-06",
+   "t": 65.62,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike738",
+   "video": "cycling-computer-vision_full-06",
+   "t": 67.17,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike796",
+   "video": "cycling-computer-vision_full-06",
+   "t": 72.92,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike836",
+   "video": "cycling-computer-vision_full-06",
+   "t": 76.88,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike886",
+   "video": "cycling-computer-vision_full-06",
+   "t": 82.75,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike971",
+   "video": "cycling-computer-vision_full-06",
+   "t": 93.83,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1034",
+   "video": "cycling-computer-vision_full-06",
+   "t": 99.0,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1169",
+   "video": "cycling-computer-vision_full-06",
+   "t": 122.0,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1194",
+   "video": "cycling-computer-vision_full-06",
+   "t": 125.88,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1344",
+   "video": "cycling-computer-vision_full-06",
+   "t": 139.12,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1385",
+   "video": "cycling-computer-vision_full-06",
+   "t": 146.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1424",
+   "video": "cycling-computer-vision_full-06",
+   "t": 150.5,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1439",
+   "video": "cycling-computer-vision_full-06",
+   "t": 151.54,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1479",
+   "video": "cycling-computer-vision_full-06",
+   "t": 154.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1556",
+   "video": "cycling-computer-vision_full-06",
+   "t": 164.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1567",
+   "video": "cycling-computer-vision_full-06",
+   "t": 165.71,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1585",
+   "video": "cycling-computer-vision_full-06",
+   "t": 166.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1605",
+   "video": "cycling-computer-vision_full-06",
+   "t": 168.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1604",
+   "video": "cycling-computer-vision_full-06",
+   "t": 169.83,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1676",
+   "video": "cycling-computer-vision_full-06",
+   "t": 179.25,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike1971",
+   "video": "cycling-computer-vision_full-06",
+   "t": 203.96,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2036",
+   "video": "cycling-computer-vision_full-06",
+   "t": 205.04,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2049",
+   "video": "cycling-computer-vision_full-06",
+   "t": 207.29,
+   "type": "scooter",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2143",
+   "video": "cycling-computer-vision_full-06",
+   "t": 213.0,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2495",
+   "video": "cycling-computer-vision_full-06",
+   "t": 243.83,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2471",
+   "video": "cycling-computer-vision_full-06",
+   "t": 245.58,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2522",
+   "video": "cycling-computer-vision_full-06",
+   "t": 248.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2481",
+   "video": "cycling-computer-vision_full-06",
+   "t": 251.38,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": true
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2573",
+   "video": "cycling-computer-vision_full-06",
+   "t": 252.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2670",
+   "video": "cycling-computer-vision_full-06",
+   "t": 259.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2709",
+   "video": "cycling-computer-vision_full-06",
+   "t": 264.25,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2762",
+   "video": "cycling-computer-vision_full-06",
+   "t": 267.79,
+   "type": "other_ebike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2897",
+   "video": "cycling-computer-vision_full-06",
+   "t": 282.75,
+   "type": "other_ebike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike2880",
+   "video": "cycling-computer-vision_full-06",
+   "t": 286.17,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3202",
+   "video": "cycling-computer-vision_full-06",
+   "t": 324.83,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3209",
+   "video": "cycling-computer-vision_full-06",
+   "t": 331.96,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3392",
+   "video": "cycling-computer-vision_full-06",
+   "t": 344.62,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3396",
+   "video": "cycling-computer-vision_full-06",
+   "t": 345.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3422",
+   "video": "cycling-computer-vision_full-06",
+   "t": 350.92,
+   "type": "other_road_bike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3494",
+   "video": "cycling-computer-vision_full-06",
+   "t": 355.33,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3534",
+   "video": "cycling-computer-vision_full-06",
+   "t": 361.46,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3768",
+   "video": "cycling-computer-vision_full-06",
+   "t": 387.79,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3772",
+   "video": "cycling-computer-vision_full-06",
+   "t": 391.21,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike3809",
+   "video": "cycling-computer-vision_full-06",
+   "t": 391.42,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike4059",
+   "video": "cycling-computer-vision_full-06",
+   "t": 414.83,
+   "type": "electric_citibike",
+   "dir": "wrong",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike4085",
+   "video": "cycling-computer-vision_full-06",
+   "t": 419.0,
+   "type": "regular_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike4078",
+   "video": "cycling-computer-vision_full-06",
+   "t": 420.12,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike4178",
+   "video": "cycling-computer-vision_full-06",
+   "t": 431.62,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  },
+  {
+   "id": "cycling-computer-vision_full-06_bike4324",
+   "video": "cycling-computer-vision_full-06",
+   "t": 452.38,
+   "type": "electric_citibike",
+   "dir": "correct",
+   "phone": false
+  }
+ ]
+}

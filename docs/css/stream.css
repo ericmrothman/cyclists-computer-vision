@@ -1,0 +1,81 @@
+/* Animated traffic-stream styles. */
+
+.stream {
+    position: relative;
+    margin: 2.5rem 0;
+    font-family: var(--font-body, system-ui, sans-serif);
+    color: var(--text, #2c2c2c);
+}
+
+/* ---------- head ----------
+   Title plus dek, sitting together above the stage. */
+
+.stream-head {
+    margin-bottom: 1.25rem;
+}
+
+.stream-title {
+    font-family: var(--font-display, serif);
+    font-size: 1.6rem;
+    line-height: 1.15;
+    margin: 0;
+}
+
+/* ---------- lane labels ----------
+   Absolutely placed inside the stage and anchored to their lane — see the
+   comment in stream.js. Position and offset come from the config, so only
+   the type styling lives here. */
+
+.stream-lane-label {
+    position: absolute;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* ---------- stage ---------- */
+
+.stream-stage {
+    position: relative;
+}
+
+.stream-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+/* ---------- counter ---------- */
+
+.stream-counter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.stream-count b {
+    font-weight: 600;
+}
+
+.stream-count--pct {
+    opacity: 0.7;
+}
+
+/* ---------- note (dek under the title) ---------- */
+
+.stream-note {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.72;
+    max-width: 52ch;
+}
+
+/* Reduced motion is handled in stream.js — the prefilled frame is left
+   standing as a static image of the traffic and the loop never starts. */

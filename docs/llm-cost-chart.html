@@ -1,0 +1,48 @@
+      <figure class="chart-wide">
+        <h3>Paying per token gets worse the more code you have</h3>
+        <svg class="cost-chart" viewBox="0 0 760 420" role="img"
+             aria-labelledby="cost-chart-title cost-chart-desc">
+          <title id="cost-chart-title">Cumulative spend on AI coding help, per-call billing versus a flat subscription</title>
+          <desc id="cost-chart-desc">Over three weeks, pay-per-token API spending curves upward to about $300, passing a flat $100 monthly subscription at roughly the middle of week two.</desc>
+
+          <!-- gridlines + y ticks -->
+          <g class="cc-grid">
+            <line x1="60" x2="560" y1="40" y2="40"></line>
+            <line x1="60" x2="560" y1="150.7" y2="150.7"></line>
+            <line x1="60" x2="560" y1="261.3" y2="261.3"></line>
+          </g>
+          <line class="cc-axis" x1="60" x2="560" y1="372" y2="372"></line>
+
+          <g class="cc-tick cc-tick-y">
+            <text x="48" y="44">$300</text>
+            <text x="48" y="154.7">$200</text>
+            <text x="48" y="265.3">$100</text>
+            <text x="48" y="376">$0</text>
+          </g>
+
+          <g class="cc-tick cc-tick-x">
+            <text x="60" y="396">0</text>
+            <text x="226.7" y="396">1</text>
+            <text x="393.3" y="396">2</text>
+            <text x="560" y="396">3</text>
+          </g>
+          <text class="cc-axis-title" x="310" y="416">weeks into the project</text>
+
+          <!-- subscription: one flat monthly charge covers the whole window.
+               $100 lands exactly on its own gridline at y 261.3. -->
+          <g class="cc-series" data-series="subscription">
+            <polyline class="cc-line cc-sub" points="60,261.3 560,261.3"></polyline>
+            <circle class="cc-dot cc-sub-dot" cx="560" cy="261.3" r="5"></circle>
+            <text class="cc-value" x="574" y="255.3">$100</text>
+            <text class="cc-name" x="574" y="274.3">Flat subscription</text>
+          </g>
+
+          <!-- api: cost per request grows with the codebase -->
+          <g class="cc-series" data-series="api">
+            <polyline class="cc-line cc-api" points="60,372 143.3,365.6 226.7,342.5 310,299.7 393.3,236 476.7,149.7 560,40"></polyline>
+            <circle class="cc-dot cc-api-dot" cx="560" cy="40" r="5"></circle>
+            <text class="cc-value" x="574" y="34">$300</text>
+            <text class="cc-name" x="574" y="53">Pay-per-token API</text>
+          </g>
+        </svg>
+      </figure>

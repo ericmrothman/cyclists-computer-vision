@@ -1,0 +1,918 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Type tokens, the fonts, and the role definitions all live in
+   tools/_shared/static/type.css, linked ahead of this file and shared with the
+   batch launcher. What follows is only this tool's ROLE ASSIGNMENTS.
+
+   Two mappings here are worth stating, since both follow the sans/mono rule
+   rather than looking like arbitrary choices:
+
+   - The definition list is a data dictionary. Its <dt>s are the literal
+     events.csv column names, and each heads the value beneath it, so they take
+     SECTION; the <dd>s are the values themselves, so they take DATA (mono).
+   - Option buttons vs action buttons. Confirm/Undo/Prev/Next are interface
+     actions -> LABEL (sans). The direction/phone_flag/bike_type option buttons
+     display literal CSV values you're choosing between ("wrong",
+     "electric_citibike") -> DATA (mono). Same reason the launcher sets file
+     paths in mono: a value looks like a value.
+   ===================================================================== */
+
+/* BODY — the default everything inherits.
+
+   A full-height flex column: header, the accuracy strip, then `main` taking
+   whatever's left. This replaced the video pane's `height: calc(100vh - 120px)`,
+   where 120 was a hand-tuned allowance for the header plus main's padding —
+   fine until something else was added above the clip, at which point the pane
+   would have overflowed the viewport by exactly the height of the new thing.
+   Now the clip simply gets the remaining space, whether the strip is open,
+   closed, or absent. */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  background: #14161a;
+  color: #e8e8e8;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* TITLE — the tool name, and the all-clear headline. */
+header h1,
+.empty-state {
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--track-tight);
+  line-height: var(--lh-tight);
+}
+
+/* SECTION — anything that heads the thing below it. */
+dt,
+.field-label,
+.key-legend summary,
+.accuracy-title,
+.accuracy-table th {
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--track-wide);
+}
+
+/* LABEL — names a control. */
+.btn,
+.accuracy-tab {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+}
+
+/* CAPTION — the only prose, so the only relaxed leading. */
+.clip-error,
+.error-banner,
+.key-legend,
+.accuracy-coverage,
+.accuracy-empty {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-relaxed);
+}
+
+/* DATA — literal values. The live chips are the same CSV values the option
+   buttons show, so they take the same role. */
+dd,
+.opt-btn,
+.live-chip,
+.live-model,
+.marked-time,
+.progress,
+.accuracy-headline,
+.cm-cell,
+.cm-head,
+.cm-corner,
+.accuracy-table td,
+.accuracy-miss,
+.header-controls input[type="text"] {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-regular);
+}
+
+/* STATE — a machine token. The key badge is one: a literal keystroke. */
+.key-badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+}
+
+/* READOUT — the prominent literal value: how much work is left. The one
+   number a reviewer keeps glancing at, so it gets the step above everything
+   else, exactly as the launcher's run-state banner does. */
+.pending-count,
+.accuracy-figure {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+}
+
+header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #1c1f26;
+  border-bottom: 1px solid #2c313a;
+}
+
+header h1 {
+  margin: 0;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-controls input[type="text"] {
+  background: #0f1116;
+  color: #e8e8e8;
+  border: 1px solid #3a3f4a;
+  border-radius: 4px;
+  padding: 5px 8px;
+  margin-left: 8px;
+}
+
+.pending-count {
+  color: #7fd0ff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Live accuracy strip (docs/SPEC.md §5.3) ---------------------------
+   Model-vs-reviewer agreement over the reviewed slice, recomputed after every
+   Confirm. Sits between the header and the clip; `flex: none` so it takes its
+   natural height and `main` absorbs the difference, which is the whole reason
+   the video pane stopped using a hand-tuned calc(). */
+.accuracy-strip {
+  flex: none;
+  background: #1a1d24;
+  border-bottom: 1px solid #2c313a;
+}
+
+.accuracy-strip > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.accuracy-strip > summary:hover {
+  background: #1e2229;
+}
+
+.accuracy-body {
+  padding: 4px 20px 16px;
+  /* A short window with the strip open must not push the clip to nothing —
+     the matrix scrolls instead. */
+  max-height: 42vh;
+  overflow-y: auto;
+}
+
+.accuracy-panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.accuracy-panels .field-label {
+  display: block;
+  margin-bottom: 7px;
+}
+
+/* Nothing scored for this field yet (no model trained, or every reviewed row
+   predates the _pred column). Only the explanation is shown — column headings
+   over three empty boxes look like a rendering failure rather than a state. */
+.accuracy-panels.is-empty .field-label,
+.accuracy-panels.is-empty .accuracy-per-class-wrap,
+.accuracy-panels.is-empty .accuracy-notes-wrap {
+  display: none;
+}
+
+.accuracy-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.accuracy-tab {
+  background: #0f1116;
+  color: #b0b5bf;
+  border: 1px solid #3a3f4a;
+  border-radius: 6px;
+  height: 26px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.accuracy-tab.selected {
+  background: #2c5f7a;
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Rows are TRUE (what the reviewer said), columns are PREDICTED — the same
+   orientation as vision/classification_metrics.py's output, so this grid and
+   a model's metrics.json can be read against each other without transposing
+   one of them in your head. */
+.cm-grid {
+  display: grid;
+  gap: 2px;
+}
+
+.cm-cell {
+  min-width: 46px;
+  padding: 4px 6px;
+  text-align: right;
+  border-radius: 3px;
+  background: #0f1116;
+  color: #6f7681;
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-cell.has-count {
+  color: #e8e8e8;
+}
+
+/* Agreement on the diagonal, misses off it. Colouring the whole cell rather
+   than the number keeps the shape of the matrix readable at a glance: a clean
+   model is a green line with a dark field around it. */
+.cm-cell.diagonal.has-count {
+  background: #22432b;
+  color: #9ce0ae;
+}
+
+.cm-cell.miss {
+  background: #4a2626;
+  color: #f0a9a9;
+}
+
+.cm-head {
+  padding: 4px 6px;
+  color: #8a8f99;
+  white-space: nowrap;
+}
+
+.cm-head.col {
+  text-align: right;
+}
+
+.cm-head.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+.cm-corner {
+  color: #6f7681;
+  padding: 4px 6px;
+  text-align: right;
+}
+
+/* The colour dots tie a matrix axis back to the bike-type buttons, so a row
+   can be identified without parsing an abbreviated label. */
+.cm-head .opt-swatch {
+  background: var(--bike-color, #6a7180);
+}
+
+.accuracy-table {
+  border-collapse: collapse;
+}
+
+/* No size/weight here — those come from the SECTION role above, which is what
+   every other column-of-values heading in this tool takes. */
+.accuracy-table th {
+  color: #8a8f99;
+  text-align: right;
+  padding: 3px 10px 3px 0;
+}
+
+.accuracy-table th:first-child {
+  text-align: left;
+}
+
+.accuracy-table td {
+  padding: 3px 10px 3px 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.accuracy-table td:first-child {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.accuracy-table td:first-child .opt-swatch {
+  background: var(--bike-color, #6a7180);
+}
+
+/* A class the model gets outright wrong every time is the single most
+   actionable thing in this panel, and at small type a red number is easy to
+   scan past — so the whole row is tinted. */
+.accuracy-table tr.zero-score td {
+  background: #3a1f1f;
+  color: #f0a9a9;
+}
+
+.accuracy-miss {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: #c3c8d1;
+}
+
+.accuracy-miss .arrow {
+  color: #6f7681;
+}
+
+.accuracy-coverage,
+.accuracy-empty {
+  color: #8a8f99;
+  margin-top: 10px;
+  max-width: 42ch;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 80px;
+  color: #9fdca0;
+}
+
+.review-card {
+  display: flex;
+  gap: 24px;
+  max-width: 1800px;
+  width: 100%;
+  min-height: 0;
+}
+
+/* A reviewer is scrutinizing this clip for several seconds per crossing
+   (§2.7.3) — it should always fill as much of the available viewport as
+   it can, not just "not overflow." height is tied to the viewport
+   (rather than a fixed px value) so the pane grows/shrinks with the
+   browser window; the 120px subtracted is a rough allowance for the
+   header bar + `main`'s own top/bottom padding, and min-height is kept
+   as a floor for short/split-screen windows.
+
+   `position: relative` makes this the containing block for the three things
+   layered over the clip: the still crop (top-right), the live readout
+   (top-left, see .live-overlay) and the clip-error banner (bottom). */
+.video-pane {
+  flex: 1.4;
+  min-width: 0;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Whatever the body's flex column leaves after the header, the accuracy
+     strip and main's padding — see the note on `body`. */
+  height: 100%;
+  min-height: 320px;
+  position: relative;
+}
+
+/* width/height: 100% + object-fit: contain (rather than the previous
+   max-width/max-height-only rule) is a deliberate switch from "never
+   scale UP past the clip's own native pixel size" to "always fill the
+   pane, in whichever dimension is the tighter fit, then letterbox/
+   pillarbox the other." The old rule only ever shrank an oversized
+   video down to fit — a small evidence-clip crop (often only a couple
+   hundred pixels per side, vision/clips.py) rendered at its tiny native
+   size and never grew to fill the big black pane around it. Reviewers
+   scrutinizing a clip care far more about "as large as possible on
+   screen" than about avoiding upscaling blur, so this intentionally
+   trades a softer/blurrier enlarged image for a much bigger one.
+   object-fit: contain still guarantees the clip is never distorted/
+   stretched to a mismatched box — it's scaled UNIFORMLY to whichever of
+   width/height is the binding constraint, with the other axis
+   letterboxed, exactly the same anti-stretch guarantee as before, just
+   now applied when growing instead of only when shrinking. See
+   vision/clips.py's expand_box_to_aspect() for the complementary fix on
+   the encoding side — clips are now generated much closer to a 4:3 box
+   in the first place, so there's less letterboxing to begin with. */
+.video-pane video {
+  width: 100%;
+  /* flex: 1 + min-height: 0 rather than height: 100%: the clip timeline
+     below is a normal-flow sibling now, so the video takes whatever the
+     pane has left instead of forcing the strip out of the pane. */
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* --- Clip timeline (docs/SPEC.md §2.4, §2.7.3) -------------------------
+   The at-the-crossing policy made visible: the full clip as a strip, the
+   judged crossing window highlighted, reviewer marks as ticks (dimmed
+   when outside the window), and a playhead. Deliberately its own strip
+   under the video rather than an overlay on the native control bar,
+   which can't be annotated. */
+.clip-timeline {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  flex: 0 0 auto;
+  background: #23262c;
+  border-top: 1px solid #14161a;
+  cursor: pointer;
+}
+
+/* The stretch of clip the pipeline actually judges (and the dataset
+   builder trains on) — same gold family as the PHONE chip in the output
+   video (overlay.py's "warn"), kept translucent so ticks read on top. */
+.timeline-window {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 200, 0, 0.28);
+  border-left: 1px solid rgba(255, 200, 0, 0.75);
+  border-right: 1px solid rgba(255, 200, 0, 0.75);
+  pointer-events: none;
+}
+
+.timeline-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #e8e8e8;
+  pointer-events: none;
+}
+
+.timeline-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #d9534f;
+}
+
+/* A mark the crossing-window policy will drop at dataset-build time —
+   still shown (it IS saved), but visibly not load-bearing. */
+.timeline-mark.out-of-window {
+  background: #6a7180;
+  opacity: 0.8;
+}
+
+
+.clip-error {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: #4a1f1f;
+  color: #ffb4b4;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+/* Sized and positioned entirely from review.js (positionVideoFrame) to match
+   the clip's rendered image — see review.html. Purely a coordinate space: no
+   background, no border, and transparent to the mouse so the native <video>
+   controls underneath still take clicks. */
+.video-frame {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.crop-still {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 120px;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid #3a3f4a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Scrolls on its own if the window is short — the body no longer scrolls, so
+   without this the confirm/nav buttons could end up below the fold with no
+   way to reach them. */
+.info-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  row-gap: 8px;
+  column-gap: 10px;
+  background: #1c1f26;
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+dt {
+  color: #8a8f99;
+  /* Nudged down to sit optically on the same line as its mono value, which has
+     a different cap height. */
+  padding-top: 1px;
+}
+
+dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.editable-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #1c1f26;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #3a3f4a;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group.is-hidden {
+  display: none;
+}
+
+/* Was #ffd479, the one place SECTION took a colour of its own. Matched to
+   <dt> so the tool has a single "this labels the thing next to it" colour. */
+.field-label {
+  color: #8a8f99;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+}
+
+/* "Mark phone moment" row (docs/SPEC.md §2.7.3) — only rendered while
+   phone_flag is set to "phone", see review.js renderMarkedPhoneTimes. */
+.mark-phone-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marked-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.marked-time.marked {
+  color: #7fd18f;
+}
+
+/* Unmarked reads as a warning on purpose: a phone_flag=True row with no
+   anchor can't be confirmed, so the reviewer should see that before they
+   reach for Confirm rather than discovering it via the error banner. */
+.marked-time.unmarked {
+  color: #ffb4a2;
+}
+
+.button-group-wrap {
+  flex-wrap: wrap;
+}
+
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f1116;
+  color: #e8e8e8;
+  border: 1px solid #3a3f4a;
+  border-radius: 6px;
+  height: var(--control-h);
+  padding: 0 12px;
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.1s ease, border-color 0.1s ease;
+}
+
+.opt-btn:hover {
+  border-color: #6a7180;
+}
+
+.opt-btn:active {
+  transform: scale(0.96);
+}
+
+.key-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  background: #2c313a;
+  color: #9aa0ab;
+  border-radius: 3px;
+}
+
+/* Semantic "tone" (good/bad/neutral/info) rather than one single accent
+   color, so at a glance a reviewer can see e.g. "wrong"/"phone" (bad, red)
+   vs. "correct"/"no phone" (good, green) vs. a plain bike_type pick (info,
+   blue) — see review.js's DIRECTION_OPTIONS/PHONE_OPTIONS/bikeTypeOptions.
+
+   Declared as a variable on the bare attribute, not baked into a
+   `.opt-btn...` rule, because there are two consumers now: the selected
+   button here and the live readout over the clip (.live-chip). One
+   definition means the overlay can never disagree with the panel about what
+   "wrong" looks like. */
+[data-tone="good"]    { --tone-color: #2e7d46; }
+[data-tone="bad"]     { --tone-color: #8a2e2e; }
+[data-tone="neutral"] { --tone-color: #4a4f5a; }
+[data-tone="info"]    { --tone-color: #2c5f7a; }
+
+.opt-btn.selected {
+  border-color: transparent;
+  background: var(--tone-color);
+  color: #fff;
+}
+
+.opt-btn.selected .key-badge {
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+/* --- Bike-type colours ---------------------------------------------------
+   Every bike_type option carries a colour, shown as a dot on the button at
+   all times and as the button's fill when it's selected. Two different jobs:
+   the dot makes the right button findable without reading six similar
+   snake_case strings, and the fill makes the current answer identifiable
+   from across the screen — which is the whole point, since these controls sit
+   under a clip you're staring at.
+
+   The hues are not arbitrary, and the system is what makes them memorable:
+
+     The two Citi Bikes take the REAL bikes' hues, measured rather than
+     guessed. Sampling the strongly-coloured pixels of the reviewed crops for
+     each class (24 regular, 60 electric) puts regular at a dominant hue of
+     224 degrees and electric at 204 — so the pair really does differ the way
+     it looks like it does in the footage, regular deeper and violet-leaning,
+     electric brighter and cyan-leaning. Both hues are reproduced exactly
+     here and only lifted in value, because the sampled colours come off
+     shadowed street photographs (V of 101 and 152 out of 255) and would be
+     unreadable as chips. That pair is by far the most common answer and the
+     distinction a reviewer draws most often, which is why it's the one worth
+     grounding in real pixels.
+
+     The same sampling was NOT usable for the other classes: `other_ebike`
+     and `other_road_bike` both came back at 344 degrees, which is the red
+     bike-lane paint and brickwork behind the rider, not the bike. Those
+     three are assigned by taxonomy instead:
+
+     Other electric  -> teal: adjacent to the Citi blues, because it belongs
+                        to the same "shared/electric" family, but plainly not
+                        a Citi Bike.
+     Other road bike -> bronze: warm, i.e. outside that family entirely. A
+                        personal, non-electric bicycle.
+     Scooter         -> violet: not a bicycle at all, so not on the warm/cool
+                        axis the bikes divide along.
+     unsure          -> grey: the absence of an answer should not look like
+                        one more category.
+
+   --bike-ink is the text colour that goes ON that fill; the pale Citi blue is
+   the one that needs dark type, which also reinforces which of the two blues
+   you're looking at. A class in config.BIKE_TYPE_CLASSES with no rule here
+   still works — it keeps its data-tone fill and simply shows a grey dot. */
+/* On the bare attribute, like the tones above, so the button and the live
+   readout over the clip both resolve the same colour. */
+[data-bike-type] {
+  --bike-color: #6a7180;
+  --bike-ink: #ffffff;
+}
+
+/* #22439e is hue 224deg, #55aee8 is hue 204deg — the measured values above. */
+[data-bike-type="regular_citibike"]  { --bike-color: #22439e; }
+[data-bike-type="electric_citibike"] { --bike-color: #55aee8; --bike-ink: #08243a; }
+[data-bike-type="other_ebike"]       { --bike-color: #17867c; }
+[data-bike-type="other_road_bike"]   { --bike-color: #a9682a; }
+[data-bike-type="scooter"]           { --bike-color: #7a46b0; }
+[data-bike-type="unsure"]            { --bike-color: #5a606b; }
+
+/* After the .opt-btn.selected rule on purpose: higher specificity plus later
+   source order, so a bike type's own colour wins over its generic tone fill. */
+.opt-btn[data-bike-type].selected {
+  background: var(--bike-color);
+  color: var(--bike-ink);
+}
+
+.opt-btn[data-bike-type].selected .key-badge {
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+}
+
+.opt-swatch {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bike-color);
+}
+
+/* On a selected button the dot would be the same colour as the fill it sits
+   on, so it inverts to the ink colour and reads as a filled bullet. */
+.opt-btn[data-bike-type].selected .opt-swatch {
+  background: var(--bike-ink);
+}
+
+
+/* --- Live readout over the clip ----------------------------------------
+   What this row is currently set to, drawn on the video itself so a reviewer
+   watching the rider can see it without looking away. It is a READOUT, not a
+   control: `pointer-events: none` so it never intercepts a click meant for
+   the clip's scrub bar, and nothing here is focusable or clickable. The
+   controls stay in the info pane.
+
+   Chips carry the same data-tone / data-bike-type attributes the buttons do
+   and therefore resolve the same --tone-color / --bike-color, so the readout
+   can't drift from the panel. */
+.live-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.live-overlay.is-hidden {
+  display: none;
+}
+
+.live-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--tone-color, #3a3f4a);
+  color: #fff;
+  /* Real footage is bright, cluttered and arbitrary — a flat fill alone
+     disappears against a white van or a sunlit crosswalk. The shadow is what
+     keeps every chip legible on any frame without needing a scrim over the
+     whole corner of the video. */
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+.live-chip[data-bike-type] {
+  background: var(--bike-color);
+  color: var(--bike-ink);
+}
+
+.live-chip .opt-swatch {
+  background: var(--bike-ink);
+}
+
+/* The model's own guess, shown ONLY where the reviewer has since changed it
+   (see review.js renderLiveOverlay). On an untouched row the chip above IS
+   the model's guess — repeating it on every row would be noise, so this line
+   appearing means exactly one thing: you are overriding the model here. */
+.live-model {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(10, 12, 16, 0.72);
+  color: #b6bcc6;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.live-model .opt-swatch {
+  background: var(--bike-color);
+}
+
+.progress {
+  color: #8a8f99;
+  font-variant-numeric: tabular-nums;
+}
+
+.decision-buttons,
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Every action button is one height (--control-h, shared with the launcher)
+   rather than each landing wherever its own padding added up to. */
+.btn {
+  flex: 1;
+  height: var(--control-h);
+  padding: 0 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.05s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn.confirm {
+  background: #2e7d46;
+  color: #fff;
+  flex: 2;
+}
+
+.btn.undo {
+  background: #4a3a1f;
+  color: #ffd9a0;
+}
+
+.btn.nav {
+  background: #2c313a;
+  color: #e8e8e8;
+}
+
+/* flex:0 — this one sits next to the marked-time readout rather than in a
+   full-width row of its own, so it shouldn't stretch like the
+   confirm/undo/nav buttons do. */
+.btn.mark {
+  flex: 0 0 auto;
+  background: #2f3a4d;
+  color: #cfe3ff;
+  padding: 0 14px;
+}
+
+.error-banner {
+  background: #4a1f1f;
+  color: #ffb4b4;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.key-legend {
+  background: #1c1f26;
+  border: 1px solid #2c313a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #b0b5bf;
+}
+
+.key-legend summary {
+  cursor: pointer;
+  color: #7fd0ff;
+}
+
+.key-legend ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 16px;
+}
+
+.key-legend li {
+  list-style: none;
+}

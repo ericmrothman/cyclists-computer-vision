@@ -1,0 +1,347 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Type tokens, the fonts, and the role definitions all live in
+   tools/_shared/static/type.css, linked ahead of this file and shared with the
+   batch launcher and the review tool. What follows is only this tool's ROLE
+   ASSIGNMENTS: which of its selectors take which role.
+
+   This file was a light-theme one-off until 2026-07-30 — its own font stack,
+   its own six ad-hoc sizes (20/14/13/12/11px), white panels on #f4f4f4. That
+   was fine while it was a tool you started by hand in its own tab, and stopped
+   being fine once the launcher grew a button that opens it: two windows of the
+   same toolchain, one dark and one light, read as two unrelated programs. It
+   now takes the same tokens, the same palette, and the same panel/field/button
+   vocabulary as the other two.
+
+   Two assignments specific to this tool, both following the sans/mono rule:
+
+   - The frame counter is a READOUT. While you scrub for a frame worth drawing
+     on, it is the single number you're watching, and it's a literal value —
+     the same argument that puts the launcher's run-state banner in mono one
+     size up from everything around it.
+   - A tripwire's rule name ("unconditional_wrong_side") and its trap-point
+     coordinates are DATA: they're literal values out of the profile JSON, and
+     the rule strings in particular are exactly what lands in the saved file.
+     The words that LABEL them ("Rule", "Correct direction") stay sans.
+   ===================================================================== */
+
+/* BODY — the default everything inherits. */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  background: #1c1e22;
+  color: #e6e6e6;
+}
+
+/* TITLE */
+header h1 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--track-tight);
+  line-height: var(--lh-tight);
+}
+
+/* SECTION — the three numbered step headings. */
+.panel h2 {
+  margin: 0 0 12px 0;
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--track-wide);
+  color: #7d838b;
+}
+
+/* LABEL — names a control. */
+.field-label,
+button {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: normal;
+}
+
+/* CAPTION — the only prose, so the only relaxed leading. */
+.field-help,
+.hint,
+.save-status {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-relaxed);
+}
+
+/* DATA — literal values: what's in the profile JSON, or what you typed as
+   one. */
+select,
+input[type="text"],
+.trap-status {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-regular);
+}
+
+/* STATE — a machine token: this tripwire's position in the evaluation
+   order, which is the one thing about a card that isn't editable text. */
+.line-card .order {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--track-wide);
+}
+
+/* READOUT — the frame counter (see the note at the top). */
+.frame-readout {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: #a9c8ee;
+}
+
+
+/* --- Frame ------------------------------------------------------------- */
+
+header {
+  padding: 12px 24px;
+  border-bottom: 1px solid #33363d;
+  background: #202226;
+}
+
+main {
+  display: flex;
+  gap: 20px;
+  padding: 20px 24px;
+  align-items: flex-start;
+}
+
+.left-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.right-col {
+  flex: 0 0 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: #1e2024;
+  border: 1px solid #2a2d33;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+/* The canvas panel is a frame for the image and nothing else — padding here
+   just adds a border the image doesn't need. */
+.panel-canvas {
+  padding: 10px;
+}
+
+
+/* --- Fields ------------------------------------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #d5d8dc;
+}
+
+.field-help {
+  color: #8a8f97;
+  margin: 0;
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  background: #14161a;
+  border: 1px solid #3a3e46;
+  color: #e6e6e6;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+select:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: #5b8dee;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #5b8dee;
+}
+
+
+/* --- Buttons ---
+   Same box as the launcher's, down to --control-h, so the two tools' controls
+   are the same object rather than two things that happen to be rectangular. */
+
+button {
+  background: #2a2d33;
+  border: 1px solid #3a3e46;
+  color: #e6e6e6;
+  border-radius: 5px;
+  height: var(--control-h);
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  /* Reset, not a type decision: buttons don't inherit font-family. Size and
+     weight come from the LABEL role above. */
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #33363d;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* The two actions that commit something — draw a new tripwire, save the
+   profile. Blue rather than the launcher's green, which is reserved there for
+   "start a long run". */
+.btn-primary {
+  background: #2e4d5f;
+  border-color: #3d6a7a;
+  width: 100%;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #365e73;
+}
+
+/* Sized by its BOX, not by a type size of its own — one less variant, and it
+   survives a font change. Same treatment as the launcher's All/None/Clear
+   utility buttons. */
+button.small {
+  height: 22px;
+  padding: 0 7px;
+  color: #b7bcc3;
+}
+
+button.danger {
+  color: #f28b8b;
+  border-color: #6b3a3a;
+}
+
+button.danger:hover:not(:disabled) {
+  background: #4a2626;
+}
+
+
+/* --- Canvas ----------------------------------------------------------- */
+
+canvas {
+  display: block;
+  max-width: 100%;
+  border-radius: 4px;
+  background: #0b0c0e;
+  cursor: crosshair;
+}
+
+.hint {
+  color: #8a8f97;
+  margin: 8px 2px 2px;
+}
+
+
+/* --- Tripwire cards -------------------------------------------------- */
+
+.line-card {
+  border: 1px solid #2a2d33;
+  border-radius: 5px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #23262b;
+}
+
+.line-card .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.line-card .order {
+  display: inline-flex;
+  align-items: center;
+  color: #9aa0a8;
+}
+
+.line-card .swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.line-card .row {
+  margin-bottom: 8px;
+}
+
+.line-card .row:last-child {
+  margin-bottom: 0;
+}
+
+/* editor.js's mkRow() nests the control INSIDE its <label> (so clicking the
+   text focuses it) — stack the label's text node above that control rather
+   than letting them run together on one line. */
+.line-card .row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  color: #d5d8dc;
+}
+
+.line-card .row.trap-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trap-status {
+  flex: 1;
+  color: #8a8f97;
+}
+
+
+/* --- Save status ------------------------------------------------------ */
+
+.save-status {
+  margin: 10px 0 0 0;
+}
+
+.save-status:empty {
+  display: none;
+}
+
+.save-status.ok { color: #6fd88a; }
+.save-status.err { color: #f28b8b; }

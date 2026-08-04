@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>What the heck is up with these crazy New York City bike people?</title>
+    <meta name="description" content="An hour of footage from one busy NYC intersection, run through a computer vision pipeline to count bikes, sort them by type, and flag wrong-way riding and phone use." />
+
+    <!-- Social preview -->
+    <meta property="og:title" content="What the heck is up with these crazy New York City bike people?" />
+    <meta property="og:description" content="An hour of footage from one busy NYC intersection, run through a computer vision pipeline to count bikes, sort them by type, and flag wrong-way riding and phone use." />
+    <meta property="og:image" content="./assets/bike-camera-setup.jpg" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Swap the families here, then update --font-body / --font-display in styles.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">    <link href="./styles.css" rel="stylesheet">
+    <link href="./css/waffle.css" rel="stylesheet">
+    <link href="./css/stream.css" rel="stylesheet">
+    <link href="./css/table.css" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Banner video, title sits below it -->
+    <header class="hero">
+      <!-- Bunny.net stream — the wrapper holds the 16:9 box, the iframe fills it -->
+      <div class="hero-video">
+        <iframe src="https://player.mediadelivery.net/embed/719751/2a925dd9-f168-4c63-8001-0d3a431e7e87?autoplay=true&amp;loop=true&amp;muted=true&amp;preload=true&amp;responsive=true"
+                allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
+                allowfullscreen="true"></iframe>
+      </div>
+      <div class="hero-title">
+        <h1>What the heck is up with these crazy New York City bike people?</h1>
+        <h4>by: Eric Rothman</h4>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <p>If you've walked around New York City recently, you've probably spotted more than a few crazy people on bikes–holding phones, riding the wrong way down the street, running reds, or some permutation of the above–likely propelled at superhuman speed by the miracle of electricity. </p>
+      <p>Is it as crazy as it seems out there? Are the Citi bikers more wild than the general cycling population? Are e-bikers the real lunatics?</p> 
+      <p>I decided the best way to quantify this situation would be to surreptitiously mount a camera near a busy intersection for an hour: </p>
+      <figure>
+        <img class="inline-img" src="./assets/bike-camera-setup.jpg" alt="Camera mounted to bike handlebars">
+      </figure>
+
+      <p>Then, I'd have an LLM make a machine learning computer vision thingy to automatically:</p>
+      <ol>
+        <li>Count the bikes for me</li>
+        <li>Identify each type of bike</li>
+        <li>Flag bikers riding the wrong way</li>
+        <li>Flag bikers touching their phone while riding</li>
+      </ol>
+
+      <p>After some weeks of back and forth, we had a thing:</p>
+
+      <div class="video-single">
+        <figure>
+          <div class="video-embed">
+            <iframe src="https://player.mediadelivery.net/embed/719751/9047a3dc-f6cc-4107-a809-fd96fe9b86fe?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
+                    allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
+                    allowfullscreen="true"></iframe>
+          </div>
+          <figcaption>After processing</figcaption>
+        </figure>
+      </div>
+
+      <p>For each bike, it records whether it was going the right or wrong way down the street:</p> 
+      
+      <figure class="video-single">
+        <div class="video-embed" style="--video-aspect: 1920 / 1080">
+          <iframe src="https://player.mediadelivery.net/embed/719751/fc37d943-d795-47b4-a1d2-5a0e6b44df48?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
+                  allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
+                  allowfullscreen="true"></iframe>
+        </div>
+      </figure>
+
+      
+      <p>From there, it saves cropped clips of every bike and feeds them into a review tool.</p>
+      
+      <figure class="inline-img">
+        <div class="video-embed" style="--video-aspect: 1080 / 1080">
+          <iframe src="https://player.mediadelivery.net/embed/719751/e5f6ede7-7378-48ed-9b6a-5080f8c636a9?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
+                  allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
+                  allowfullscreen="true"></iframe>
+        </div>
+      </figure>
+
+      <p>At first, each bike had to be labelled by hand. After a few hundred labels, the program was able to identify phone use and bike types on its own. The review tool could then be used for verification. All of the data is saved in a .csv for analysis. </p>
+      <figure class="video-single">
+        <div class="video-embed" style="--video-aspect: 1200 / 808">
+          <iframe src="https://player.mediadelivery.net/embed/719751/71dc57ea-4f49-4f59-8db8-85be5dcf84af?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
+                  allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
+                  allowfullscreen="true"></iframe>
+        </div>
+      </figure>
+
+      <h2>Results</h2>
+
+      <div class="result-block">
+        <div id="chart-bike-types"></div>
+      </div>
+
+      <h3>One in fourteen people riding a bike are touching a phone</h3>
+      <p class="chart-note">Look at 'em!</p>
+      <div class="result-block">
+        <figure class="inline-img">
+          <div class="video-embed" style="--video-aspect: 1080 / 1080">
+            <iframe src="https://player.mediadelivery.net/embed/719751/74a96511-67a9-42ea-80de-76f035e7aeb5?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
+                    allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
+                    allowfullscreen="true"></iframe>
+          </div>
+        </figure>
+      </div>
+
+      <div class="result-block">
+        <div id="chart-wrong-way-stream"></div>
+      </div>
+
+      <div class="result-block">
+        <div id="table-wrong-way"></div>
+      </div>
+
+      <div class="result-block">
+        <div id="table-phone"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Eric Rothman</p>
+    </footer>
+
+    <script type="module">
+      import { waffle } from "./js/waffle.js";
+      import { stream } from "./js/stream.js";
+      import { rankTable } from "./js/table.js";
+      import {
+        loadData,
+        bikeTypeConfig,
+        wrongWayStreamConfig,
+        wrongWayTableConfig,
+        phoneTableConfig,
+      } from "./js/charts.js";
+
+      const data = await loadData();
+
+      stream(wrongWayStreamConfig(data));
+
+      rankTable(wrongWayTableConfig(data));
+      rankTable(phoneTableConfig(data));
+
+      /* The annotation hangs ~35% of the chart width outside the 640px text
+         column (the debug panel reports that figure under "label distance").
+         Narrower than this the page has no margin to lend it — and
+         body{overflow-x:hidden} would simply cut it off — so it moves above
+         the ringed block instead. */
+      const room = matchMedia("(min-width: 1120px)");
+      const draw = () =>
+        waffle(bikeTypeConfig(data, room.matches ? {} : { groupLabelPosition: "above" }));
+
+      draw();
+      room.addEventListener("change", draw);
+    </script>
+  </body>
+</html>

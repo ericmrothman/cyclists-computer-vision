@@ -1,0 +1,6 @@
+bike_type,phone_crossings_total,phone_crossings_pct_of_phone_total,phone_crossings_pct_of_crossings_total
+electric_citibike,25,0.7352941176470589,0.05102040816326531
+other_ebike,5,0.14705882352941177,0.01020408163265306
+other_road_bike,1,0.029411764705882353,0.0020408163265306124
+regular_citibike,3,0.08823529411764706,0.006122448979591836
+scooter,0,0,0

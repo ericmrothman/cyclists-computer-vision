@@ -1,0 +1,724 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Type tokens, the fonts, and the role definitions all live in
+   tools/_shared/static/type.css, linked ahead of this file and shared with the
+   review tool. What follows is only this tool's ROLE ASSIGNMENTS: which of its
+   selectors take which role. See that file for the role table and for why the
+   vocabulary is shared but the assignment isn't. */
+
+/* ===== The seven roles ===============================================
+   Each defined once. To restyle a kind of text, edit its role here — not the
+   component. To add a component, add its selector to the role it belongs to.
+   ===================================================================== */
+
+/* BODY — the default everything inherits. */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  background: #1c1e22;
+  color: #e6e6e6;
+}
+
+/* TITLE */
+header h1 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--track-tight);
+  line-height: var(--lh-tight);
+  color: #e6e6e6;
+}
+
+/* SECTION — every section header takes this, so the drawers, the two panel
+   titles and the "Command" label are finally one thing rather than three
+   near-misses (13px sentence case, 11px caps, and 12px sentence case). */
+.preview-panel-header > span:first-child,
+.log-header > span:first-child,
+#preview-section label,
+.drawer summary {
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--track-wide);
+  color: #7d838b;
+}
+
+/* LABEL — names a control. */
+.field label.field-label,
+button {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: normal;
+}
+
+/* CAPTION — the only prose, so the only relaxed leading. */
+.field .field-help,
+.error-text {
+  font-size: var(--text-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-relaxed);
+}
+
+/* DATA — literal values. Anything a machine produced or you typed as data. */
+#command-preview,
+#log,
+.preview-progress-text,
+.queue-item,
+.queue-empty,
+.multiselect-item span,
+.field input[type="text"],
+.field input[type="number"],
+.field select {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-regular);
+}
+
+/* STATE — SECTION's mono sibling: machine state rather than a heading. */
+.queue-item-status {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--track-wide);
+}
+
+/* READOUT — a prominent literal value. Two instances, and they're the two
+   strings that anchor the left column: where the videos come FROM (the source
+   directory, which labels the one control every run touches) and what the run
+   is doing NOW. Both are values rather than descriptions, so both are mono; the
+   size step above LABEL is what makes them read as the things to look at. */
+.status-banner,
+.field[data-dest="input"] label.field-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+/* --- Header ---
+   Just the title now. It briefly held the review-tool widget and the two
+   retrain buttons; both moved into the left column, which is ordered to follow
+   the actual workflow (see launcher.html). */
+header {
+  padding: 12px 24px;
+  border-bottom: 1px solid #33363d;
+  background: #202226;
+}
+
+/* Smaller, quieter buttons for secondary actions (shut-down, Copy) so they read
+   as subordinate to the primary action beside them. */
+.btn-subtle {
+  padding: 0 12px;
+  background: #23262b;
+  color: #b7bcc3;
+}
+
+/* --- Review tool row (below the queue — reviewing is the step after a run) --- */
+#review-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#review-open-btn {
+  background: #2e4d5f;
+  border-color: #3d6a7a;
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+}
+
+#review-open-btn:hover:not(:disabled) {
+  background: #365e73;
+}
+
+/* --- "Server is alive" signal on a shut-down button ---
+   A highlight orbits the border while the tool behind it is up. Built as two
+   backgrounds clipped differently — the fill to padding-box, the animated
+   conic gradient to border-box — so no pseudo-element or z-index stacking is
+   involved. @property is what makes the angle animatable at all; where it's
+   unsupported the gradient simply renders static, which degrades to the same
+   thing the reduced-motion rule below asks for.
+
+   Keyed on `.is-live` rather than on a button id: both helper tools the
+   launcher can open (the review tool and the tripwire editor — see
+   run_launcher/app.py's _ManagedTool) are detached children that keep running
+   after you close their tab, so both need the same "yes, this is still up"
+   signal, and it should be the same signal. The padding-box fill matches
+   .btn-subtle above, which is what both of these buttons are. */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.is-live {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#23262b, #23262b) padding-box,
+    conic-gradient(from var(--angle),
+      #3a3e46 0deg, #3a3e46 230deg, #6fd88a 300deg, #3a3e46 360deg) border-box;
+  animation: orbit 3s linear infinite;
+}
+
+@keyframes orbit {
+  to { --angle: 360deg; }
+}
+
+/* The signal must not depend on motion alone — hold a static green border
+   instead of animating, so "the tool is running" is still legible. */
+@media (prefers-reduced-motion: reduce) {
+  .is-live {
+    animation: none;
+    border-color: #4f8a5f;
+    background: #23262b;
+  }
+}
+
+/* --- Tripwire editor row (docs/SPEC.md §2.8.1) ---
+   Relocated by launcher.js to sit directly under the "Camera setup" dropdown,
+   since that dropdown lists exactly the profiles this tool authors. Same
+   two-button shape as #review-controls above. */
+#editor-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 4px;
+}
+
+#editor-open-btn {
+  flex: 1;
+}
+
+.btn-model {
+  background: #4a3a63;
+  border-color: #61497f;
+}
+
+.btn-model:hover:not(:disabled) {
+  background: #554470;
+}
+
+
+
+main {
+  display: flex;
+  gap: 20px;
+  padding: 20px 24px;
+  align-items: flex-start;
+}
+
+#form-section {
+  flex: 0 0 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#right-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#log-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Live preview panel (docs/SPEC.md §2.8.2) — the star of the right
+   column now; the terminal log below it is deliberately shrunk (see
+   #log/#log-section below) to make room. --- */
+#preview-panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #33363d;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0b0c0e;
+}
+
+.preview-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: #22242a;
+  border-bottom: 1px solid #33363d;
+  color: #9aa0a8;
+}
+
+.preview-progress-text {
+  font-variant-numeric: tabular-nums;
+  color: #a9e08f;
+}
+
+#preview-image-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46vh;
+  max-height: 58vh;
+  background: #050607;
+  overflow: hidden;
+}
+
+#preview-image {
+  display: none;
+  max-width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+}
+
+#preview-image.has-image {
+  display: block;
+}
+
+#preview-placeholder {
+  color: #5a5f68;
+  padding: 20px;
+  text-align: center;
+}
+
+#preview-image.has-image + #preview-placeholder {
+  display: none;
+}
+
+#preview-progress-bar-track {
+  height: 4px;
+  background: #22242a;
+}
+
+#preview-progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #5b8dee;
+  transition: width 0.3s linear;
+}
+
+
+/* --- Run panel: status banner + queue, one element ---
+   The banner IS the panel's header now (square bottom corners, joined to the
+   list below it) rather than a free-floating pill at the top of the column.
+   JS still owns its text and its status-{idle,running,error} class. */
+#run-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-banner {
+  padding: 8px 12px;
+  border-radius: 5px 5px 0 0;
+  border: 1px solid #33363d;
+  border-bottom: none;
+}
+
+.status-idle {
+  background: #2a2d33;
+  color: #9aa0a8;
+}
+
+.status-running {
+  background: #22432b;
+  color: #6fd88a;
+}
+
+.status-error {
+  background: #4a2626;
+  color: #f28b8b;
+}
+
+#form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* The single visible field carries no bottom rule — there's nothing below it
+   to separate it from. */
+#form-fields .field:only-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* --- Collapsible drawers ---
+   Shared by "Advanced settings" (every flag and path except the video picker —
+   see launcher.js's PRIMARY_DESTS) and "Retrain models". One set of rules
+   rather than two, so the two drawers can't drift apart visually. */
+.drawer {
+  border: 1px solid #2a2d33;
+  border-radius: 6px;
+  background: #1e2024;
+}
+
+.drawer summary {
+  cursor: pointer;
+  padding: 9px 12px;
+  border-radius: 6px;
+  user-select: none;
+}
+
+.drawer summary:hover {
+  color: #d5d8dc;
+}
+
+.drawer[open] summary {
+  border-bottom: 1px solid #2a2d33;
+  border-radius: 6px 6px 0 0;
+}
+
+.drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+/* The retrain drawer holds two buttons side by side rather than a field list. */
+.drawer-body-row {
+  flex-direction: row;
+  gap: 8px;
+}
+
+/* Only the field list needs to scroll — 19 fields is taller than the column. */
+#advanced-fields {
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-bottom: 1px solid #2a2d33;
+  padding-bottom: 8px;
+}
+
+.field.checkbox-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.field label.field-label {
+  margin-bottom: 1em;
+  color: #d5d8dc;
+}
+
+
+.field .field-help {
+  color: #8a8f97;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field select {
+  background: #14161a;
+  border: 1px solid #3a3e46;
+  color: #e6e6e6;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.field input[type="text"]:focus,
+.field input[type="number"]:focus,
+.field select:focus {
+  outline: none;
+  border-color: #5b8dee;
+}
+
+.field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+/* --- Multi-video select widget (docs/SPEC.md §2.8.3 "Multi-video
+   queue") — replaces the old single <select> for `--input` with a
+   toolbar (All/None/to_process-only) + a scrollable checkbox list, so
+   any number of videos can be queued at once. --- */
+.multiselect {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.multiselect-toolbar {
+  display: flex;
+  gap: 6px;
+}
+
+.multiselect-toolbar button {
+  padding: 3px 9px;
+  height: auto;
+}
+
+.multiselect-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid #3a3e46;
+  border-radius: 4px;
+  background: #14161a;
+  padding: 4px 2px;
+}
+
+.multiselect-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.multiselect-item:hover {
+  background: #1e2126;
+}
+
+.multiselect-item input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.multiselect-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Queue list (docs/SPEC.md §2.8.3 "Multi-video queue") — a plain
+   read-only list of the jobs from the most recent /api/run call, kept
+   in sync by polling /api/status. Its header is the status banner directly
+   above it (see #run-panel); it had a separate "Queue" title bar until
+   2026-07-29, which said less than the banner does. --- */
+#queue-list {
+  margin: 0;
+  list-style: none;
+  padding: 6px;
+  border: 1px solid #33363d;
+  border-radius: 0 0 6px 6px;
+  background: #0b0c0e;
+  max-height: 22vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.queue-item-index {
+  color: #6b7078;
+  flex: none;
+  width: 20px;
+}
+
+.queue-item-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #d5d8dc;
+}
+
+.queue-item-status {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #2a2d33;
+  color: #9aa0a8;
+}
+
+.queue-status-running .queue-item-status {
+  background: #22432b;
+  color: #6fd88a;
+}
+
+.queue-status-done .queue-item-status {
+  background: #23303f;
+  color: #7fb0e6;
+}
+
+.queue-status-error .queue-item-status {
+  background: #4a2626;
+  color: #f28b8b;
+}
+
+.queue-status-stopped .queue-item-status {
+  background: #3a3320;
+  color: #e0c473;
+}
+
+/* Bike-type retrain only (docs/SPEC.md — "Retrain bike-type model"
+   button): a later step skipped because an earlier one in the SAME
+   chain failed - distinct from "stopped" (a user clicked Stop). */
+.queue-status-skipped .queue-item-status {
+  background: #2a2d33;
+  color: #6b7078;
+}
+
+
+.queue-empty {
+  color: #6b7078;
+  padding: 6px;
+}
+
+
+/* Command preview — now inside the Advanced settings drawer, since the whole
+   point of the launcher is not having to assemble this by hand. */
+#preview-section {
+  padding: 0 12px 12px;
+  border-top: 1px solid #2a2d33;
+  padding-top: 10px;
+}
+
+#preview-section label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.preview-row {
+  display: flex;
+  gap: 8px;
+}
+
+#command-preview {
+  flex: 1;
+  background: #0f1114;
+  color: #a9e08f;
+  border: 1px solid #3a3e46;
+  border-radius: 4px;
+  padding: 8px;
+  line-height: var(--lh-normal);
+  resize: vertical;
+}
+
+/* Run/Stop, kept adjacent. They're mutually exclusive by disabled state, so
+   there's no misclick to guard against, and separating them just made the row
+   read as two unrelated things. */
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#run-btn {
+  flex: 1;
+}
+
+.error-text:empty {
+  display: none;
+}
+
+button {
+  background: #2a2d33;
+  border: 1px solid #3a3e46;
+  color: #e6e6e6;
+  border-radius: 5px;
+  /* One height for every control (see --control-h): padding alone had Run,
+     Stop and the two review buttons all landing on different heights. */
+  height: var(--control-h);
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  /* Reset, not a type decision: buttons don't inherit font-family. Size and
+     weight come from the LABEL role. */
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #33363d;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#run-btn {
+  background: #2e5f3d;
+  border-color: #3d7a4f;
+  flex: 1;
+}
+
+#run-btn:hover:not(:disabled) {
+  background: #366e47;
+}
+
+#stop-btn {
+  background: #5f2e2e;
+  border-color: #7a3d3d;
+}
+
+#stop-btn:hover:not(:disabled) {
+  background: #6e3636;
+}
+
+.error-text {
+  color: #f28b8b;
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: #22242a;
+  border: 1px solid #33363d;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  color: #9aa0a8;
+}
+
+/* Utility buttons (All / None / to_process only / Clear / Copy) stay on the
+   LABEL role and are made secondary by their BOX and colour rather than by a
+   type size of their own — one less variant, and size-by-box survives a font
+   change. */
+.log-header button,
+.multiselect-toolbar button {
+  height: auto;
+  padding: 3px 9px;
+  color: #b7bcc3;
+}
+
+#log {
+  flex: 1;
+  margin: 0;
+  /* Demoted from 60-80vh to a much shorter strip now that the live
+     preview panel above it (docs/SPEC.md §2.8.2) is the main attraction
+     — the log is still fully scrollable, just no longer the dominant
+     element on the page. */
+  min-height: 18vh;
+  max-height: 24vh;
+  overflow-y: auto;
+
+  background: #0b0c0e;
+  border: 1px solid #33363d;
+  border-radius: 0 0 6px 6px;
+  padding: 10px;
+  line-height: var(--lh-relaxed);
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #cfd3d8;
+}

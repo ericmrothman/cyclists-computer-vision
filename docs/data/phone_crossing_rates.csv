@@ -1,0 +1,6 @@
+bike_type,crossings_total,crossings_wrong,pct_wrong_way,phone_crossings_total,pct_phone
+electric_citibike,263,31,11.787072243346008,25,9.505703422053232
+other_ebike,128,16,12.5,5,3.90625
+other_road_bike,39,3,7.6923076923076925,1,2.5641025641025643
+regular_citibike,56,4,7.142857142857143,3,5.357142857142857
+scooter,4,0,0,0,0

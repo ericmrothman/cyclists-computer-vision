@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crossing Review Tool</title>
+<!-- Shared type layer (fonts + tokens), same file the other tool links.
+     Must come FIRST: this tool's stylesheet consumes its custom properties. -->
+<link rel="stylesheet" href="/shared/type.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='review.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Crossing Review</h1>
+    <div class="header-controls">
+      <label class="reviewer-label">
+        Reviewer:
+        <input type="text" id="reviewer-name" placeholder="your name">
+      </label>
+      <label class="show-all-label">
+        <input type="checkbox" id="show-all-toggle">
+        Show all (not just pending)
+      </label>
+      <span id="pending-count" class="pending-count"></span>
+    </div>
+  </header>
+
+  <!-- Live §5.3 reviewed-slice cross-check: how often the model's prefilled
+       guess matched what a human actually said. Recomputed after every
+       Confirm/Undo, so the numbers move as you work.
+       Collapsed by default to the one line that matters (agreement, coverage,
+       n) — the matrix is what you open when a number surprises you, not
+       something to keep on screen over the clip. Open state is persisted. -->
+  <details id="accuracy-strip" class="accuracy-strip">
+    <summary>
+      <span class="accuracy-title">Model vs reviewer</span>
+      <span id="accuracy-headline" class="accuracy-headline"></span>
+    </summary>
+    <div class="accuracy-body">
+      <div class="accuracy-tabs" id="accuracy-tabs"></div>
+      <div class="accuracy-panels" id="accuracy-panels">
+        <div class="accuracy-matrix-wrap">
+          <span class="field-label">confusion matrix</span>
+          <div id="accuracy-matrix"></div>
+        </div>
+        <div class="accuracy-per-class-wrap">
+          <span class="field-label">per class</span>
+          <div id="accuracy-per-class"></div>
+        </div>
+        <div class="accuracy-notes-wrap">
+          <!-- Direction spelled out in the heading: each line reads
+               "predicted → reviewer said", and an arrow between two class
+               names is otherwise ambiguous about which end is which. -->
+          <span class="field-label">misses (model &rarr; reviewer)</span>
+          <div id="accuracy-disagreements"></div>
+          <div id="accuracy-coverage" class="accuracy-coverage"></div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <main>
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <p>Nothing left to review 🎉</p>
+    </div>
+
+    <div id="review-card" class="review-card" style="display:none;">
+      <div class="video-pane">
+        <!-- controls: the reviewer has to be able to scrub to the exact
+             frame where phone use is clearest in order to mark it
+             (docs/SPEC.md §2.7.3) — space / , / . in review.js cover the
+             same job without the mouse. -->
+        <video id="clip-player" autoplay loop muted playsinline controls></video>
+
+        <!-- Tracks the clip's RENDERED box, not the pane's. The video is
+             object-fit: contain inside a pane whose shape it almost never
+             matches, so there are black letterbox bands on two sides, and
+             anything positioned against the pane floats in them instead of
+             sitting on the picture. review.js's positionVideoFrame() sizes
+             this to the actual image on every metadata load and resize;
+             everything that should hug the picture goes inside it. -->
+        <div id="video-frame" class="video-frame">
+          <!-- Live readout of what this row is currently set to, over the clip
+               itself (2026-07-30). The controls stay in the info pane where
+               they've always been — this is not a second set of them and takes
+               no clicks. It exists because every option has a hotkey, so a
+               practised reviewer sets fields without looking, and the only
+               thing they then need from the panel is confirmation of what's
+               selected. Putting that one fact on the clip means the answer is
+               already where their eyes are.
+               Top-left: the still crop occupies the top-right, the native
+               <video> control bar the bottom, and the rider is usually
+               centre-frame. Toggle with `h` if it ever covers something. -->
+          <div id="live-overlay" class="live-overlay" aria-hidden="true"></div>
+          <img id="crop-still" class="crop-still" alt="still crop" style="display:none;">
+        </div>
+
+        <!-- Clip timeline (docs/SPEC.md §2.4, §2.7.3): the full clip as a
+             strip, with the CROSSING WINDOW — the only stretch the pipeline
+             judges and the dataset builder trains on — highlighted, each
+             phone-moment mark as a tick (dimmed when it falls outside the
+             window), and a playhead. Exists because the at-the-crossing
+             policy is invisible in the native <video> scrubber: a reviewer
+             marking a perfectly real phone moment 2.5s after the crossing
+             would otherwise have no way to see that the mark can't train
+             anything. Click to seek. -->
+        <div id="clip-timeline" class="clip-timeline" style="display:none;"
+             title="Crossing window (highlighted) — phone use is judged at the crossing only; click to seek">
+          <div id="timeline-window" class="timeline-window"></div>
+          <div id="timeline-playhead" class="timeline-playhead"></div>
+        </div>
+
+        <!-- Stays on the PANE rather than in the frame above: when there's no
+             playable clip there's no rendered video to hug, which is exactly
+             when this is shown. -->
+        <div id="clip-error" class="clip-error" style="display:none;"></div>
+      </div>
+
+      <div class="info-pane">
+        <dl class="context-fields">
+          <dt>event_id</dt><dd id="f-event-id"></dd>
+          <dt>video_source</dt><dd id="f-video-source"></dd>
+          <dt>bike_id</dt><dd id="f-bike-id"></dd>
+          <dt>claimed_by_line</dt><dd id="f-claimed-by-line"></dd>
+          <dt>crossed_time_sec</dt><dd id="f-crossed-time"></dd>
+          <!-- The model's phone judgment WITH its confidence and version
+               (phone_flag_pred / phone_flag_prob / phone_flag_source, §3,
+               §6.1) — the only place the raw probability is shown. The
+               editable phone_flag buttons below carry no confidence, and a
+               reviewer triaging "model said phone at 0.51" vs "at 0.99"
+               deserves to see which this is. Em-dash when no model ran
+               (blank source): a bare number without provenance would look
+               like a judgment nobody made. -->
+          <dt>model phone</dt><dd id="f-phone-model"></dd>
+          <dt>review_status</dt><dd id="f-status"></dd>
+          <dt>reviewed_by</dt><dd id="f-reviewed-by"></dd>
+          <dt>reviewed_at</dt><dd id="f-reviewed-at"></dd>
+        </dl>
+
+        <div class="editable-fields">
+          <div class="field-group">
+            <span class="field-label">direction</span>
+            <div class="button-group" id="group-direction"></div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">phone_flag</span>
+            <div class="button-group" id="group-phone-flag"></div>
+          </div>
+
+          <!-- Only shown while phone_flag is set to "phone" (review.js
+               renderMarkedPhoneTimes) — a False row needs no anchor. Hidden
+               via a class rather than an inline style so the stylesheet keeps
+               ownership of what `display` this group takes when it IS shown. -->
+          <div class="field-group mark-phone-group is-hidden" id="group-mark-phone">
+            <span class="field-label">phone moments</span>
+            <div class="mark-phone-row">
+              <button id="btn-mark-phone-moment" class="btn mark" title="Key: m (shift+M clears all marks)">Mark phone moment (m)</button>
+              <span id="marked-phone-time-label" class="marked-time"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">bike_type</span>
+            <div class="button-group button-group-wrap" id="group-bike-type"></div>
+          </div>
+        </div>
+
+        <div class="progress">
+          <span id="queue-position"></span>
+        </div>
+
+        <div class="decision-buttons">
+          <button id="btn-confirm" class="btn confirm" title="Key: Enter or c">Confirm (Enter / c)</button>
+          <button id="btn-undo" class="btn undo" title="Key: u" disabled>Undo last (u)</button>
+        </div>
+
+        <div class="nav-buttons">
+          <button id="btn-prev" class="btn nav" title="Key: ←">&larr; Prev</button>
+          <button id="btn-next" class="btn nav" title="Key: →">Next &rarr;</button>
+        </div>
+
+        <div id="error-banner" class="error-banner" style="display:none;"></div>
+
+        <details class="key-legend">
+          <summary>Keyboard shortcuts</summary>
+          <ul id="key-legend-list"></ul>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='review.js') }}"></script>
+</body>
+</html>

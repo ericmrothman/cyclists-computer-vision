@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Stream preview — dev only</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+    <link href="./styles.css" rel="stylesheet">
+    <link href="./css/stream.css" rel="stylesheet">
+    <link href="./css/debug-panel.css" rel="stylesheet">
+    <style>
+      html, body { background: var(--preview-surface, #f3d7a3); }
+    </style>
+  </head>
+  <body>
+    <div class="preview-shell">
+      <div class="preview-stage">
+        <p class="preview-hint">
+          Dev preview — not part of the story. Add <code>?debug</code> to the URL for controls.
+        </p>
+        <div class="preview-stage-inner">
+          <div id="chart-wrong-way-stream"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { stream, CONTROLS, readouts } from "./js/stream.js";
+      import { loadData, wrongWayStreamConfig, STREAM_COLORS, DIRECTION_LABELS } from "./js/charts.js";
+
+      const debug = new URLSearchParams(location.search).has("debug");
+      const data = await loadData();
+
+      /* One shared config object. The panel mutates this and calls render() —
+         it never draws anything itself. */
+      const config = wrongWayStreamConfig(data);
+
+      let instance = null;
+      const render = () => {
+        instance = stream(config);
+        return instance;
+      };
+
+      document.body.style.setProperty("--preview-surface", config.surface);
+
+      if (debug) {
+        const { mountDebugPanel } = await import("./js/debug-panel.js");
+        mountDebugPanel({
+          config,
+          controls: CONTROLS,
+          colors: { keys: ["wrong", "correct"], labels: DIRECTION_LABELS, pairs: "all" },
+          readouts,
+          actions: [{ label: "Restart", run: () => render() }],
+          render,
+          mount: document.querySelector(".preview-shell"),
+          storeKey: "stream-debug-config",
+        });
+      } else {
+        render();
+      }
+
+      /* handy for poking at it from the console */
+      window.__stream = () => instance;
+    </script>
+  </body>
+</html>

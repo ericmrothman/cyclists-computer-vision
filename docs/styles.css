@@ -1,0 +1,467 @@
+/* ---------------------------------------------------------------
+   Story template — set the knobs here, the rest follows.
+   --------------------------------------------------------------- */
+
+:root {
+    --bg: #f3d7a3;
+    --text: #ca3103;
+    --accent: #ff595e;
+
+    --font-body: "Instrument Sans", Georgia, serif;
+    --font-display: "Instrument Serif", serif;
+
+    --measure: 640px;        /* text column width */
+    --body-size: 1.4rem;
+}
+
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    font-family: var(--font-body);
+    color: var(--text);
+}
+
+body {
+    overflow-x: hidden;      /* contains the full-width breakout */
+}
+
+.content {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 2em 1em;
+    font-size: var(--body-size);
+}
+
+p {
+    line-height: 1.6;
+    margin: 0 0 1em 0;
+}
+
+.dek {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* A dek under a headline in the prose, matching .waffle-note / .stream-note
+   so headline-plus-dek reads the same whether it belongs to a chart or not. */
+.chart-note {
+    margin: 0.4rem 0 1rem 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.72;
+    max-width: 52ch;
+}
+
+/* The head and its dek are one block, as in .waffle-head. */
+h1:has(+ .chart-note),
+h2:has(+ .chart-note),
+h3:has(+ .chart-note) {
+    margin-bottom: 0;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+blockquote {
+    font-size: 1.2rem;
+    line-height: 2rem;
+    font-style: italic;
+    margin: 0 0 2rem 2rem;
+}
+
+/* ---------------------------------------------------------------
+   Headings
+   --------------------------------------------------------------- */
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 6rem;
+    line-height: 1;
+}
+
+h2 {
+    font-size: 5rem;
+    line-height: 1;
+    text-align: center;
+    margin: 0 0 2rem 0;
+}
+
+h3 {
+  font-size: 1.6rem;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+h4 {
+    margin: 0;
+}
+
+li {
+    margin: .6em;
+}
+
+ol {
+    margin: 2em 0;
+}
+
+header, footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+}
+
+.header {
+    margin-top: 4rem;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* ---------------------------------------------------------------
+   Hero — banner video with the title beside it.
+   Stacks to video-then-title below 900px.
+   --------------------------------------------------------------- */
+
+.hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+    text-align: left;
+    padding: 3rem 2rem 2rem;
+    box-sizing: border-box;
+}
+
+.hero-video {
+    flex: 0 0 60%;
+    min-width: 0;                /* lets it shrink inside the flex row */
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 30px;
+    overflow: hidden;            /* clips the iframe to the rounded corners */
+}
+
+.hero-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;        /* decorative loop — keeps the controls hidden */
+}
+
+.hero-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    line-height: 1.05;
+    margin: 0;
+}
+
+.hero h4 {
+    margin: 1.25rem 0 0 0;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .hero-video { flex: none; }
+    .hero h1 { font-size: 3rem; }
+}
+
+.section-heading {
+    margin: 3rem 0 0 0;
+}
+
+.section-heading-img {
+    max-height: 300px;
+    object-fit: contain;
+    object-position: center top;
+}
+
+/* ---------------------------------------------------------------
+   Media
+   --------------------------------------------------------------- */
+
+img,
+video {
+    width: 100%;
+    object-fit: cover;
+}
+
+video {
+    border-radius: 30px;
+}
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    opacity: 0.7;
+    margin: 0 0 2em 0;
+}
+
+.inline-img {
+    margin: 2em 0;
+    border-radius: 30px;
+}
+
+/* ---------------------------------------------------------------
+   Video embeds — a 16:9 box the iframe fills.
+   Change --video-aspect on .video-embed if a clip isn't 16:9.
+   --------------------------------------------------------------- */
+
+.video-embed {
+    position: relative;
+    aspect-ratio: var(--video-aspect, 16 / 9);
+    border-radius: 20px;
+    overflow: hidden;            /* clips the iframe to the rounded corners */
+}
+
+.video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;        /* decorative loop — keeps the controls hidden */
+}
+
+/* Two videos side by side, wider than the text column but not full-bleed.
+   --duo-width is the knob; it never exceeds the viewport minus a 2rem gutter. */
+.video-duo {
+    --duo-width: 90vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: min(var(--duo-width), 100vw - 4rem);
+    margin: 2rem 0 2rem;
+    margin-left: 50%;
+    transform: translateX(-50%);  /* centers the breakout on the text column */
+}
+
+/* One video on its own, breaking out of the text column the same way.
+   Drop the class to keep a video at text-column width instead.
+   The outer max() is the floor: on narrow screens 70vw lands *inside* the text
+   column, so the video would read narrower than an .inline-img next to it.
+   100% is the column width, so the breakout only ever widens, never pinches. */
+.video-single {
+    --single-width: 70vw;
+
+    width: max(min(var(--single-width), 100vw - 4rem), 100%);
+    margin:4em 0;
+    margin-left: 50%;
+    transform: translateX(-50%);
+}
+
+.video-duo figcaption {
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .video-duo {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* Breaks out of the text column to span the viewport */
+.full-width-img {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-bottom: 2rem;
+}
+
+/* .full-width-img figcaption {
+    max-width: var(--measure);
+    margin: 0.5rem auto 0;
+    padding: 0 1em;
+} */
+
+
+/* ---------------------------------------------------------------
+   Results section — one block per chart
+   ---------------------------------------------------------------
+   Every chart module (.waffle, .stream, .rank-table) ships its own
+   `margin: 2.5rem 0`. Stacked as siblings those margins collapse into each
+   other, so four charts in a row sat 2.5rem apart no matter what — too tight
+   to read as separate exhibits.
+
+   So spacing moves up one level: wrap each chart in .result-block, zero the
+   module's own outer margins, and let the wrapper own the rhythm.
+   `display: flow-root` stops the inner margins from collapsing back out
+   through the wrapper. --result-gap is the single knob. */
+
+.result-block {
+    --result-gap: 7rem;
+
+    display: flow-root;
+    margin: var(--result-gap) 0;
+}
+
+/* the module inside no longer sets the gap — the wrapper does */
+.result-block > * {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* A chart that belongs to the heading directly above it stays with it,
+   rather than being shoved a full gap away from its own headline. */
+h2 + .result-block,
+h3 + .result-block,
+.chart-note + .result-block {
+    margin-top: 2.5rem;
+}
+
+/* no double gap where blocks meet the end of the story */
+.result-block:last-child {
+    margin-bottom: 0;
+}
+
+.chart-wide {
+    width: min(820px, 100vw - 4rem);
+    margin: 4rem 0;
+    margin-left: 50%;
+    transform: translateX(-50%);  /* centers the breakout on the text column */
+}
+
+.chart-wide h3 {
+    margin-bottom: 0.25rem;
+}
+
+.cost-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-body);
+    margin-bottom: 0.5rem;
+}
+
+/* Recessive: hairline, one step off the surface, never dashed. */
+.cc-grid line {
+    stroke: #ddbf8c;
+    stroke-width: 1;
+}
+
+.cc-axis {
+    stroke: #c6a878;
+    stroke-width: 1;
+}
+
+/* Text wears ink, never the series color — the colored dot beside it
+   carries identity. */
+.cc-tick text {
+    fill: var(--text);
+    opacity: 0.65;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cc-tick-y text { text-anchor: end; }
+
+.cc-tick-x text { text-anchor: middle; }
+
+.cc-axis-title {
+    fill: var(--text);
+    opacity: 0.55;
+    font-size: 13px;
+    text-anchor: middle;
+}
+
+.cc-line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.cc-api { stroke: #7a46b0; }
+.cc-sub { stroke: #0d8a76; }
+
+/* 2px ring in the surface color so the dot stays legible over the line. */
+.cc-dot {
+    stroke: var(--bg);
+    stroke-width: 2;
+}
+
+.cc-api-dot { fill: #7a46b0; }
+.cc-sub-dot { fill: #0d8a76; }
+
+.cc-value {
+    fill: var(--text);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.cc-name {
+    fill: var(--text);
+    opacity: 0.7;
+    font-size: 14px;
+}
+
+@media (max-width: 640px) {
+    .cc-tick text { font-size: 17px; }
+    .cc-name { font-size: 17px; }
+    .cc-value { font-size: 22px; }
+    .cc-axis-title { font-size: 16px; }
+}
+
+.model-container {
+    width: 100%;
+    height: 400px;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+model-viewer {
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------------------------------------------------------------
+   Mobile
+   --------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+    :root {
+        --body-size: 1.15rem;
+    }
+
+    h1 { font-size: 4rem; }
+    h2 { font-size: 2.5rem; }
+    h3 { font-size: 1.5rem; }
+
+    .hero h1 { font-size: 2.25rem; }
+}
