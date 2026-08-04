@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bunny's pull zone rejects requests with no Referer (403). The default
+         policy would send the origin anyway; pinning it makes that explicit so
+         a stricter policy can't silently break every video on the page. -->
+    <meta name="referrer" content="origin" />
+    <link rel="preconnect" href="https://vz-fc7b368f-100.b-cdn.net" crossorigin>
 
     <title>What the heck is up with these crazy New York City bike people?</title>
     <meta name="description" content="An hour of footage from one busy NYC intersection, run through a computer vision pipeline to count bikes, sort them by type, and flag wrong-way riding and phone use." />
@@ -26,11 +31,13 @@
   <body>
     <!-- Banner video, title sits below it -->
     <header class="hero">
-      <!-- Bunny.net stream — the wrapper holds the 16:9 box, the iframe fills it -->
+      <!-- Bunny.net MP4 — the wrapper holds the 16:9 box, the video fills it.
+           Above the fold, so it carries real src/poster and loads eagerly;
+           every other clip on the page hydrates from data-* on scroll. -->
       <div class="hero-video">
-        <iframe src="https://player.mediadelivery.net/embed/719751/2a925dd9-f168-4c63-8001-0d3a431e7e87?autoplay=true&amp;loop=true&amp;muted=true&amp;preload=true&amp;responsive=true"
-                allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
-                allowfullscreen="true"></iframe>
+        <video class="bg-video" autoplay muted loop playsinline preload="auto"
+               poster="https://vz-fc7b368f-100.b-cdn.net/2a925dd9-f168-4c63-8001-0d3a431e7e87/thumbnail.jpg"
+               src="https://vz-fc7b368f-100.b-cdn.net/2a925dd9-f168-4c63-8001-0d3a431e7e87/play_480p.mp4"></video>
       </div>
       <div class="hero-title">
         <h1>What the heck is up with these crazy New York City bike people?</h1>
@@ -44,7 +51,8 @@
       <p>Is it as crazy as it seems out there? Are the Citi bikers more wild than the general cycling population? Are e-bikers the real lunatics?</p> 
       <p>I decided the best way to quantify this would be to surreptitiously mount a camera near a busy intersection for an hour.</p>
       <figure>
-        <img class="inline-img" src="./assets/bike-camera-setup.jpg" alt="Camera mounted to bike handlebars">
+        <img class="inline-img" src="./assets/bike-camera-setup.jpg" alt="Camera mounted to bike handlebars"
+             width="2000" height="1500" loading="lazy" decoding="async">
       </figure>
 
       <p>Then, have an LLM code up a machine learning computer vision thingy, which would automatically:</p>
@@ -60,9 +68,8 @@
       <div class="video-single">
         <figure>
           <div class="video-embed">
-            <iframe src="https://player.mediadelivery.net/embed/719751/9047a3dc-f6cc-4107-a809-fd96fe9b86fe?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
-                    allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
-                    allowfullscreen="true"></iframe>
+            <video class="bg-video" muted loop playsinline preload="none"
+                   data-src="https://vz-fc7b368f-100.b-cdn.net/9047a3dc-f6cc-4107-a809-fd96fe9b86fe/play_480p.mp4"></video>
           </div>
           <figcaption>After processing</figcaption>
         </figure>
@@ -72,9 +79,8 @@
       
       <figure class="video-single">
         <div class="video-embed" style="--video-aspect: 1920 / 1080">
-          <iframe src="https://player.mediadelivery.net/embed/719751/fc37d943-d795-47b4-a1d2-5a0e6b44df48?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
-                  allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
-                  allowfullscreen="true"></iframe>
+          <video class="bg-video" muted loop playsinline preload="none"
+                 data-src="https://vz-fc7b368f-100.b-cdn.net/fc37d943-d795-47b4-a1d2-5a0e6b44df48/play_480p.mp4"></video>
         </div>
       </figure>
 
@@ -83,18 +89,16 @@
       
       <figure class="inline-img">
         <div class="video-embed" style="--video-aspect: 1080 / 1080">
-          <iframe src="https://player.mediadelivery.net/embed/719751/e5f6ede7-7378-48ed-9b6a-5080f8c636a9?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
-                  allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
-                  allowfullscreen="true"></iframe>
+          <video class="bg-video" muted loop playsinline preload="none"
+                 data-src="https://vz-fc7b368f-100.b-cdn.net/e5f6ede7-7378-48ed-9b6a-5080f8c636a9/play_480p.mp4"></video>
         </div>
       </figure>
 
       <p>At first, each bike had to be labelled by hand. After a few hundred labels, the program was able to guess at phone use and bike types on its own, speeding up the verification process. All of the data is saved in a .csv for analysis. </p>
       <figure class="video-single">
         <div class="video-embed" style="--video-aspect: 1200 / 808">
-          <iframe src="https://player.mediadelivery.net/embed/719751/71dc57ea-4f49-4f59-8db8-85be5dcf84af?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
-                  allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
-                  allowfullscreen="true"></iframe>
+          <video class="bg-video" muted loop playsinline preload="none"
+                 data-src="https://vz-fc7b368f-100.b-cdn.net/71dc57ea-4f49-4f59-8db8-85be5dcf84af/play_480p.mp4"></video>
         </div>
       </figure>
 
@@ -109,9 +113,8 @@
       <div class="result-block">
         <figure class="inline-img">
           <div class="video-embed" style="--video-aspect: 1080 / 1080">
-            <iframe src="https://player.mediadelivery.net/embed/719751/74a96511-67a9-42ea-80de-76f035e7aeb5?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
-                    allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;"
-                    allowfullscreen="true"></iframe>
+            <video class="bg-video" muted loop playsinline preload="none"
+                   data-src="https://vz-fc7b368f-100.b-cdn.net/74a96511-67a9-42ea-80de-76f035e7aeb5/play_480p.mp4"></video>
           </div>
         </figure>
       </div>
@@ -137,6 +140,7 @@
       import { waffle } from "./js/waffle.js";
       import { stream } from "./js/stream.js";
       import { rankTable } from "./js/table.js";
+      import { lazyVideo } from "./js/lazyvideo.js";
       import {
         loadData,
         bikeTypeConfig,
@@ -144,6 +148,9 @@
         wrongWayTableConfig,
         phoneTableConfig,
       } from "./js/charts.js";
+
+      /* Ahead of the await — the clips shouldn't wait on a CSV fetch. */
+      lazyVideo();
 
       const data = await loadData();
 
