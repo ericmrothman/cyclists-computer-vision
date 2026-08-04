@@ -217,6 +217,15 @@ video {
     object-fit: cover;
 }
 
+/* An <img> carrying width/height attributes uses them to reserve the right box
+   before it loads — but the attributes are also presentational hints, and the
+   height one would otherwise render the image at its literal pixel height.
+   width:100% above overrides the width hint; this overrides the height hint.
+   Scoped to img so the absolutely-positioned videos keep their height:100%. */
+img {
+    height: auto;
+}
+
 video {
     border-radius: 30px;
 }
