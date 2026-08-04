@@ -42,14 +42,14 @@
 
       <p>If you've walked around New York City recently, you've probably spotted more than a few crazy people on bikes–holding phones, riding the wrong way down the street, running reds, or some permutation of the above–likely propelled at superhuman speed by the miracle of electricity. </p>
       <p>Is it as crazy as it seems out there? Are the Citi bikers more wild than the general cycling population? Are e-bikers the real lunatics?</p> 
-      <p>I decided the best way to quantify this situation would be to surreptitiously mount a camera near a busy intersection for an hour: </p>
+      <p>I decided the best way to quantify this would be to surreptitiously mount a camera near a busy intersection for an hour.</p>
       <figure>
         <img class="inline-img" src="./assets/bike-camera-setup.jpg" alt="Camera mounted to bike handlebars">
       </figure>
 
-      <p>Then, I'd have an LLM make a machine learning computer vision thingy to automatically:</p>
+      <p>Then, have an LLM code up a machine learning computer vision thingy, which would automatically:</p>
       <ol>
-        <li>Count the bikes for me</li>
+        <li>Count the bikes</li>
         <li>Identify each type of bike</li>
         <li>Flag bikers riding the wrong way</li>
         <li>Flag bikers touching their phone while riding</li>
@@ -79,7 +79,7 @@
       </figure>
 
       
-      <p>From there, it saves cropped clips of every bike and feeds them into a review tool.</p>
+      <p>Then, it saves crops of every bike, which it feeds into a review tool.</p>
       
       <figure class="inline-img">
         <div class="video-embed" style="--video-aspect: 1080 / 1080">
@@ -89,7 +89,7 @@
         </div>
       </figure>
 
-      <p>At first, each bike had to be labelled by hand. After a few hundred labels, the program was able to identify phone use and bike types on its own. The review tool could then be used for verification. All of the data is saved in a .csv for analysis. </p>
+      <p>At first, each bike had to be labelled by hand. After a few hundred labels, the program was able to guess at phone use and bike types on its own, speeding up the verification process. All of the data is saved in a .csv for analysis. </p>
       <figure class="video-single">
         <div class="video-embed" style="--video-aspect: 1200 / 808">
           <iframe src="https://player.mediadelivery.net/embed/719751/71dc57ea-4f49-4f59-8db8-85be5dcf84af?autoplay=true&amp;loop=true&amp;muted=true&amp;responsive=true"
@@ -104,7 +104,7 @@
         <div id="chart-bike-types"></div>
       </div>
 
-      <h3>One in fourteen people riding a bike are touching a phone</h3>
+      <h3>One in fourteen riders were touching a phone</h3>
       <p class="chart-note">Look at 'em!</p>
       <div class="result-block">
         <figure class="inline-img">

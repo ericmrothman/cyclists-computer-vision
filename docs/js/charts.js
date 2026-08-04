@@ -181,7 +181,7 @@ export function bikeTypeConfig(data, overrides = {}) {
     fill: "row",
     startCorner: "top-left",
     blockMode: "contiguous",
-    legend: "bottom",
+    legend: "top",
     valueFormat: "pct",
     directLabels: true,
     table: false,
@@ -192,7 +192,7 @@ export function bikeTypeConfig(data, overrides = {}) {
     ],
     groupPad: 0,
     groupRadius: 0,
-    groupWidth: 3.25,
+    groupWidth: 2.5,
     groupDash: "dashed",
     groupLabelPosition: "side",
     groupLabelSide: "right",
@@ -205,7 +205,7 @@ export function bikeTypeConfig(data, overrides = {}) {
     groupLabelWidth: 140,
     groupLeaderCurve: -0.5,
     groupLeaderHead: 9,
-    title: "About 80% of the 486 bikes counted were classified as electric",
+    title: "80% of the 486 bikes counted were electric",
     note: "One dot represents one bike",
     ...overrides,
   };
@@ -237,7 +237,7 @@ export function wrongWayStreamConfig(data, overrides = {}) {
     showLaneLabels: true,
     labelAlign: "center",
     labelOffset: 18,
-    title: "One in nine cyclists rides against traffic",
+    title: "One in nine cyclists rode against traffic",
     // note:
     //   `${data.totalWrong} of ${data.totalCrossings} riders crossed against ` +
     //   `traffic — about one in nine.`,
@@ -338,8 +338,8 @@ export function wrongWayTableConfig(data, overrides = {}) {
     rateHead: "Wrong way rate",
     decimals: 0,
     totalRowLabel: "All bikes",
-    title: "Electric bikes are more likely to ride against traffic",
-    note: "Share of each type's riders who crossed against traffic.",
+    title: "Electric bikes were the most likely to ride the wrong way",
+    note: "Wrong way riding by bike type",
     ...overrides,
   };
 }
@@ -357,8 +357,8 @@ export function phoneTableConfig(data, overrides = {}) {
     rateHead: "Phone rate",
     decimals: 0,
     totalRowLabel: "All bikes",
-    title: "Electric Citi Bikers are more likely to ride with a phone in hand",
-    note: "Share of each type's riders seen touching a phone as they crossed.",
+    title: "Electric Citi Bikers were the most likely to ride with a phone in hand",
+    note: "Phone use by bike type",
     ...overrides,
   };
 }
