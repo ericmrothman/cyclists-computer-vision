@@ -4,13 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Bunny's pull zone rejects requests with no Referer (403). The default
-         policy would send the origin anyway; pinning it makes that explicit so
-         a stricter policy can't silently break every video on the page. -->
     <meta name="referrer" content="origin" />
     <link rel="preconnect" href="https://vz-fc7b368f-100.b-cdn.net" crossorigin>
 
-    <title>What the heck is up with these crazy New York City bike people?</title>
+    <title>Crazy Bike People</title>
     <meta name="description" content="An hour of footage from one busy NYC intersection, run through a computer vision pipeline to count bikes, sort them by type, and flag wrong-way riding and phone use." />
 
     <!-- Social preview -->
@@ -31,16 +28,13 @@
   <body>
     <!-- Banner video, title sits below it -->
     <header class="hero">
-      <!-- Bunny.net MP4 — the wrapper holds the 16:9 box, the video fills it.
-           Above the fold, so it carries real src/poster and loads eagerly;
-           every other clip on the page hydrates from data-* on scroll. -->
       <div class="hero-video">
         <video class="bg-video" autoplay muted loop playsinline preload="auto"
                poster="https://vz-fc7b368f-100.b-cdn.net/2a925dd9-f168-4c63-8001-0d3a431e7e87/thumbnail.jpg"
                src="https://vz-fc7b368f-100.b-cdn.net/2a925dd9-f168-4c63-8001-0d3a431e7e87/play_480p.mp4"></video>
       </div>
       <div class="hero-title">
-        <h1>What the heck is up with these crazy New York City bike people?</h1>
+        <h1>Crazy Bike People</h1>
         <h4>by: Eric Rothman</h4>
       </div>
     </header>
@@ -158,11 +152,6 @@
       rankTable(wrongWayTableConfig(data));
       rankTable(phoneTableConfig(data));
 
-      /* The annotation hangs ~35% of the chart width outside the 640px text
-         column (the debug panel reports that figure under "label distance").
-         Narrower than this the page has no margin to lend it — and
-         body{overflow-x:hidden} would simply cut it off — so it moves above
-         the ringed block instead. */
       const room = matchMedia("(min-width: 1120px)");
       const draw = () =>
         waffle(bikeTypeConfig(data, room.matches ? {} : { groupLabelPosition: "above" }));
