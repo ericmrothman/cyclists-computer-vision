@@ -42,6 +42,9 @@ USAGE
 -----
     python3 python/tools/premiere/build_timeline.py          # uses the .insv
 
+    # only the riders who were BOTH going the wrong way AND on a phone
+    ... --only phone_and_wrong
+
     # against equirect exports instead
     ... --src006 /path/to/006_equirect.mp4 --src007 /path/to/007_equirect.mp4
 
@@ -52,6 +55,9 @@ Outputs into data/output/premiere/:
     crossings.xml            two sequences (phone, wrong-way) -- import into Premiere
     crossings_timecode.csv   every event with its source file + timecode
     phone.edl / wrong_way.edl   fallback if the XML ever misbehaves
+
+With --only phone_and_wrong the stem changes to phone_and_wrong.* so the two
+kinds of build never overwrite each other.
 """
 
 from __future__ import annotations
@@ -185,12 +191,15 @@ def resolve(ev: Event, pre_f: int, post_f: int, nudge: float) -> bool:
 
 
 def load_events(path: str, want_phone: bool, want_wrong: bool,
-                counts: dict | None = None) -> list[Event]:
+                counts: dict | None = None, require_both: bool = False) -> list[Event]:
     """Select qualifying events.
 
     Both tests are POSITIVE matches, deliberately. In the reviewed events.csv a
     blank `direction` means "reviewed, not confirmed wrong-way" -- 105 rows look
     like that. Testing `direction != 'correct'` would sweep every one of them in.
+
+    require_both narrows to the intersection: on a phone AND riding the wrong
+    way, rather than the union the other modes produce.
     """
     events: list[Event] = []
     with open(path, newline="") as fh:
@@ -200,7 +209,10 @@ def load_events(path: str, want_phone: bool, want_wrong: bool,
             wrong = direction == "wrong"
             if counts is not None:
                 counts[direction or "<blank>"] = counts.get(direction or "<blank>", 0) + 1
-            if not ((phone and want_phone) or (wrong and want_wrong)):
+            if require_both:
+                if not (phone and wrong):
+                    continue
+            elif not ((phone and want_phone) or (wrong and want_wrong)):
                 continue
             events.append(Event(
                 event_id=row["event_id"],
@@ -415,12 +427,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(
         description="Build a Premiere timeline of phone / wrong-way bike crossings.",
         formatter_class=argparse.RawDescriptionHelpFormatter)
-    insv = os.path.join(repo, "footage/DCIM/Camera01")
-    # Defaults to the human-reviewed export. data/output/events.csv is currently
-    # an unreviewed test run -- if you promote a reviewed file back to that path,
-    # point --events at it.
+    # The .insv originals live with the v2 project, not in this repo.
+    insv = os.path.abspath(os.path.join(
+        repo, "..", "cyclists-computer-vision_v2", "footage/DCIM/Camera01"))
+    # data/output/events.csv is now fully reviewed (all 595 rows review_status=
+    # reviewed), so it is the default. The old data/output/backup/2026-07-30 copy
+    # is gone.
     ap.add_argument("--events",
-                    default=os.path.join(repo, "data/output/backup/2026-07-30/events.csv"))
+                    default=os.path.join(repo, "data/output/events.csv"))
     ap.add_argument("--src006", default=os.path.join(insv, f"{SOURCE_LABEL['006']}.insv"),
                     help="source for 006 (default: the original .insv)")
     ap.add_argument("--src007", default=os.path.join(insv, f"{SOURCE_LABEL['007']}.insv"),
@@ -435,7 +449,11 @@ def main() -> int:
     ap.add_argument("--nudge", type=float, default=0.0,
                     help="shift every window by N frames (+ = later); residual "
                          "alignment uncertainty is about 2 frames")
-    ap.add_argument("--only", choices=["phone", "wrong", "both"], default="both")
+    ap.add_argument("--only", choices=["phone", "wrong", "both", "phone_and_wrong"],
+                    default="both",
+                    help="'both' = the union, as two separate sequences; "
+                         "'phone_and_wrong' = the intersection, one sequence of "
+                         "riders who were going the wrong way AND on a phone")
     ap.add_argument("--no-audio", action="store_true")
     ap.add_argument("--extract", action="store_true",
                     help="also cut real .mp4 files with ffmpeg")
@@ -443,11 +461,12 @@ def main() -> int:
                     help="report the mapping without needing the exports")
     args = ap.parse_args()
 
+    require_both = args.only == "phone_and_wrong"
     want_phone = args.only in ("phone", "both")
     want_wrong = args.only in ("wrong", "both")
 
     dir_counts: dict[str, int] = {}
-    events = load_events(args.events, want_phone, want_wrong, dir_counts)
+    events = load_events(args.events, want_phone, want_wrong, dir_counts, require_both)
     if not events:
         print("No matching events.", file=sys.stderr)
         return 1
@@ -480,22 +499,30 @@ def main() -> int:
         n = sum(1 for e in placed if e.src == s)
         print(f"  -> {SOURCE_LABEL[s]}: {n}")
 
-    phone = [e for e in placed if e.phone] if want_phone else []
-    wrong = [e for e in placed if e.wrong_way] if want_wrong else []
-    print(f"  phone sequence       : {len(phone)}")
-    print(f"  wrong-way sequence   : {len(wrong)}")
-    both = sum(1 for e in placed if e.phone and e.wrong_way)
-    if both:
-        print(f"  (in both sequences)  : {both}")
     win = (pre_f + post_f) / FPS
-    print(f"window per event       : {win:.2f}s  "
-          f"(phone {len(phone)*win/60:.1f} min, wrong-way {len(wrong)*win/60:.1f} min)")
+    if require_both:
+        groups = [("phone_and_wrong", placed)]
+        print(f"  phone AND wrong-way  : {len(placed)}")
+    else:
+        phone = [e for e in placed if e.phone] if want_phone else []
+        wrong = [e for e in placed if e.wrong_way] if want_wrong else []
+        groups = [("phone", phone), ("wrong_way", wrong)]
+        print(f"  phone sequence       : {len(phone)}")
+        print(f"  wrong-way sequence   : {len(wrong)}")
+        both = sum(1 for e in placed if e.phone and e.wrong_way)
+        if both:
+            print(f"  (in both sequences)  : {both}")
+    print(f"window per event       : {win:.2f}s  ("
+          + ", ".join(f"{n} {len(g)*win/60:.1f} min" for n, g in groups) + ")")
 
     os.makedirs(args.out, exist_ok=True)
 
+    # Distinct stem so an intersection build never clobbers a union build.
+    stem = "phone_and_wrong" if require_both else "crossings"
+
     if args.dry_run:
-        write_csv(os.path.join(args.out, "crossings_timecode.csv"), placed)
-        print(f"\nDry run. Wrote {os.path.join(args.out, 'crossings_timecode.csv')}")
+        write_csv(os.path.join(args.out, f"{stem}_timecode.csv"), placed)
+        print(f"\nDry run. Wrote {os.path.join(args.out, stem + '_timecode.csv')}")
         print("Re-run with --src006/--src007 once the equirect exports exist.")
         return 0
 
@@ -543,19 +570,17 @@ def main() -> int:
 
     n_audio = 0 if args.no_audio else min(2, max(i.get("channels", 0) for i in infos.values()))
 
-    write_csv(os.path.join(args.out, "crossings_timecode.csv"), placed)
-    write_xml(os.path.join(args.out, "crossings.xml"),
-              [("phone", phone), ("wrong_way", wrong)], files, infos,
+    write_csv(os.path.join(args.out, f"{stem}_timecode.csv"), placed)
+    write_xml(os.path.join(args.out, f"{stem}.xml"), groups, files, infos,
               n_audio=n_audio, raster=raster)
-    if phone:
-        write_edl(os.path.join(args.out, "phone.edl"), "phone", phone)
-    if wrong:
-        write_edl(os.path.join(args.out, "wrong_way.edl"), "wrong_way", wrong)
+    for name, evs in groups:
+        if evs:
+            write_edl(os.path.join(args.out, f"{name}.edl"), name, evs)
 
     print(f"\nWrote into {args.out}:")
-    print("  crossings.xml           <- File > Import in Premiere")
-    print("  crossings_timecode.csv")
-    print("  phone.edl / wrong_way.edl")
+    print(f"  {stem}.xml           <- File > Import in Premiere")
+    print(f"  {stem}_timecode.csv")
+    print("  " + " / ".join(f"{n}.edl" for n, g in groups if g))
 
     if args.extract:
         if any(p.lower().endswith(".insv") for p in files.values()):
