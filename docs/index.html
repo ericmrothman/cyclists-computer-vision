@@ -20,7 +20,8 @@
     <!-- Swap the families here, then update --font-body / --font-display in styles.css -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">    <link href="./styles.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Libre+Franklin:wght@700;800&display=swap" rel="stylesheet">
+    <link href="./styles.css" rel="stylesheet">
     <link href="./css/waffle.css" rel="stylesheet">
     <link href="./css/stream.css" rel="stylesheet">
     <link href="./css/table.css" rel="stylesheet">
@@ -41,88 +42,87 @@
 
     <main class="content">
 
-      <p>If you've walked around New York City recently, you've probably spotted more than a few crazy people on bikes–holding phones, riding the wrong way down the street, running reds, or some permutation of the above–likely propelled at superhuman speed by the miracle of electricity. </p>
-      <p>Is it as crazy as it seems out there? Are the Citi bikers more wild than the general cycling population? Are e-bikers the real lunatics?</p> 
-      <p>I decided the best way to quantify this would be to surreptitiously mount a camera near a busy intersection for an hour.</p>
+      <p>When I first moved to New York City in 2007, we didn’t have people riding their bikes on their phones so much, but wrong-way riding was a thing. Back then, riding the wrong way—SALMONING, they called it—would get you reliably admonished by a bike messenger eventually. Swimming upstream.</p>
+
+      <p>But ya know, times change. The messengers are gone now mostly. The phones arrived. And while it seems like it shouldn’t be possible to just ride through an entire intersection, going the wrong way, while looking down at a phone, and continue to be alive, people seem to be doing just that.</p>
+
+      <p>I thought it would be fun, or funny, or maybe just validating to the angry part of me, to set up a camera somewhere and count how many bikers were on phones or riding the wrong way. Then I could be like, “See?! Look at all these crazy bike people.” I think I’m officially getting old.</p>
+
       <figure>
         <img class="inline-img" src="./assets/bike-camera-setup.jpg" alt="Camera mounted to bike handlebars" loading="lazy" decoding="async">
       </figure>
 
-      <p>Then, have an LLM code up a machine learning computer vision thingy, which would automatically:</p>
-      <ol>
-        <li>Count the bikes</li>
-        <li>Identify each type of bike</li>
-        <li>Flag bikers riding the wrong way</li>
-        <li>Flag bikers touching their phone while riding</li>
-      </ol>
-
-      <p>After some weeks of back and forth, we had a thing:</p>
+      <p>So, with a custom bit of computer-vision slopware (which ended up being mostly just a fancy frontend for manual verification), I did a little test.</p>
 
       <div class="video-single">
         <figure>
           <div class="video-embed">
             <video class="bg-video" muted loop playsinline preload="none"
+                   poster="https://vz-fc7b368f-100.b-cdn.net/9047a3dc-f6cc-4107-a809-fd96fe9b86fe/thumbnail.jpg"
                    data-src="https://vz-fc7b368f-100.b-cdn.net/9047a3dc-f6cc-4107-a809-fd96fe9b86fe/play_480p.mp4"></video>
           </div>
-          <figcaption>After processing</figcaption>
         </figure>
       </div>
 
-      <p>For each bike, it records whether it was going the right or wrong way down the street:</p> 
-      
       <figure class="video-single">
         <div class="video-embed" style="--video-aspect: 1920 / 1080">
           <video class="bg-video" muted loop playsinline preload="none"
+                 poster="https://vz-fc7b368f-100.b-cdn.net/fc37d943-d795-47b4-a1d2-5a0e6b44df48/thumbnail.jpg"
                  data-src="https://vz-fc7b368f-100.b-cdn.net/fc37d943-d795-47b4-a1d2-5a0e6b44df48/play_480p.mp4"></video>
         </div>
       </figure>
 
-      
-      <p>Then, it saves crops of every bike, which it feeds into a review tool.</p>
-      
       <figure class="inline-img">
         <div class="video-embed" style="--video-aspect: 1080 / 1080">
           <video class="bg-video" muted loop playsinline preload="none"
+                 poster="https://vz-fc7b368f-100.b-cdn.net/e5f6ede7-7378-48ed-9b6a-5080f8c636a9/thumbnail.jpg"
                  data-src="https://vz-fc7b368f-100.b-cdn.net/e5f6ede7-7378-48ed-9b6a-5080f8c636a9/play_480p.mp4"></video>
         </div>
       </figure>
 
-      <p>At first, each bike had to be labelled by hand. After a few hundred labels, the program was able to guess at phone use and bike types on its own, speeding up the verification process. All of the data is saved in a .csv for analysis. </p>
       <figure class="video-single">
         <div class="video-embed" style="--video-aspect: 1200 / 808">
           <video class="bg-video" muted loop playsinline preload="none"
+                 poster="https://vz-fc7b368f-100.b-cdn.net/71dc57ea-4f49-4f59-8db8-85be5dcf84af/thumbnail.jpg"
                  data-src="https://vz-fc7b368f-100.b-cdn.net/71dc57ea-4f49-4f59-8db8-85be5dcf84af/play_480p.mp4"></video>
         </div>
       </figure>
 
-      <h2>Results</h2>
+      <p>Here’s some stuff I found:</p>
 
+      <h3>1 in 9 people riding bikes were riding the wrong way</h3>
       <div class="result-block">
-        <div id="chart-bike-types"></div>
+        <div id="chart-wrong-way-stream"></div>
       </div>
 
-      <h3>One in fourteen riders were touching a phone</h3>
-      <p class="chart-note">Look at 'em!</p>
+      <h3>1 in 14 people riding bikes were touching a phone</h3>
       <div class="result-block">
         <figure class="inline-img">
           <div class="video-embed" style="--video-aspect: 1080 / 1080">
             <video class="bg-video" muted loop playsinline preload="none"
+                   poster="https://vz-fc7b368f-100.b-cdn.net/74a96511-67a9-42ea-80de-76f035e7aeb5/thumbnail.jpg"
                    data-src="https://vz-fc7b368f-100.b-cdn.net/74a96511-67a9-42ea-80de-76f035e7aeb5/play_480p.mp4"></video>
           </div>
         </figure>
       </div>
 
+      <h3>80% of bikes were electric</h3>
       <div class="result-block">
-        <div id="chart-wrong-way-stream"></div>
+        <div id="chart-bike-types"></div>
       </div>
 
+      <h3>Electric bikes were the most likely to ride the wrong way</h3>
       <div class="result-block">
         <div id="table-wrong-way"></div>
       </div>
 
+      <h3>Electric Citi Bikers were the most likely to ride while touching a phone</h3>
       <div class="result-block">
         <div id="table-phone"></div>
       </div>
+
+      <p>SEE?!</p>
+
     </main>
 
     <footer class="footer">

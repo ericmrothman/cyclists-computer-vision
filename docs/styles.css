@@ -8,7 +8,7 @@
     --accent: #ff595e;
 
     --font-body: "Instrument Sans", Georgia, serif;
-    --font-display: "Instrument Serif", serif;
+    --font-display: "Libre Franklin", -apple-system, BlinkMacSystemFont, sans-serif;
 
     --measure: 640px;        /* text column width */
     --body-size: 1.4rem;
@@ -86,25 +86,28 @@ blockquote {
 
 h1, h2, h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     margin-top: 0;
 }
 
 h1 {
-    font-size: 6rem;
+    font-size: 4.5rem;
     line-height: 1;
 }
 
 h2 {
-    font-size: 5rem;
-    line-height: 1;
+    font-size: 2.75rem;
+    line-height: 1.08;
     text-align: center;
     margin: 0 0 2rem 0;
 }
 
 h3 {
-  font-size: 1.6rem;
-  line-height: 1.15;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   margin-bottom: 0.75rem;
 }
 
@@ -198,7 +201,7 @@ header, footer {
 }
 
 .section-heading {
-    margin: 3rem 0 0 0;
+    margin: 5rem 0 2rem 0;
 }
 
 .section-heading-img {
@@ -339,7 +342,7 @@ figcaption {
    through the wrapper. --result-gap is the single knob. */
 
 .result-block {
-    --result-gap: 7rem;
+    --result-gap: 4.5rem;
 
     display: flow-root;
     margin: var(--result-gap) 0;
@@ -351,12 +354,13 @@ figcaption {
     margin-bottom: 0;
 }
 
-/* A chart that belongs to the heading directly above it stays with it,
-   rather than being shoved a full gap away from its own headline. */
+/* A chart that belongs to the heading or lead-in paragraph directly above it
+   stays with it, rather than being shoved a full gap away. */
 h2 + .result-block,
 h3 + .result-block,
+p + .result-block,
 .chart-note + .result-block {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
 }
 
 /* no double gap where blocks meet the end of the story */

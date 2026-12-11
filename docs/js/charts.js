@@ -205,7 +205,7 @@ export function bikeTypeConfig(data, overrides = {}) {
     groupLabelWidth: 140,
     groupLeaderCurve: -0.5,
     groupLeaderHead: 9,
-    title: "80% of the 486 bikes counted were electric",
+    title: "",
     note: "One dot represents one bike",
     ...overrides,
   };
@@ -237,7 +237,7 @@ export function wrongWayStreamConfig(data, overrides = {}) {
     showLaneLabels: true,
     labelAlign: "center",
     labelOffset: 18,
-    title: "One in nine cyclists rode against traffic",
+    title: "",
     // note:
     //   `${data.totalWrong} of ${data.totalCrossings} riders crossed against ` +
     //   `traffic — about one in nine.`,
@@ -338,7 +338,7 @@ export function wrongWayTableConfig(data, overrides = {}) {
     rateHead: "Wrong way rate",
     decimals: 0,
     totalRowLabel: "All bikes",
-    title: "Electric bikes were the most likely to ride the wrong way",
+    title: "",
     note: "Wrong way riding by bike type",
     ...overrides,
   };
@@ -357,7 +357,7 @@ export function phoneTableConfig(data, overrides = {}) {
     rateHead: "Phone rate",
     decimals: 0,
     totalRowLabel: "All bikes",
-    title: "Electric Citi Bikers were the most likely to ride with a phone in hand",
+    title: "",
     note: "Phone use by bike type",
     ...overrides,
   };

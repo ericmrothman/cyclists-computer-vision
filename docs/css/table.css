@@ -14,9 +14,11 @@
 }
 
 .rank-table-title {
-    font-family: var(--font-display, serif);
-    font-size: 1.6rem;
-    line-height: 1.15;
+    font-family: var(--font-display, sans-serif);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    font-size: 1.5rem;
+    line-height: 1.2;
 }
 
 .rank-table-note {
